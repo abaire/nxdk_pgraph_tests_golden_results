@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <title>Lighting_Two_Sided</title>
+    <link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+
+    <div class="sidenav">
+    <a href="../../index.html"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f7/Home_%2885249%29_-_The_Noun_Project.svg" width="32" alt="Navigate to the top level" /></a>
+    </div>
+
+    <div class="page-content"><h1>Lighting_Two_Sided</h1>
+<div class="label-value-grid">
+    <div class="label">Suite class def</div>
+    <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/lighting_two_sided_tests.h#L18">src/tests/lighting_two_sided_tests.h</a></div>
+</div>
+
+<h2 id="BackMaterialSource">
+    BackMaterialSource
+    <a href="#BackMaterialSource" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders a grid of back facing quads with fixed function lighting, NV097_SET_LIGHT_TWO_SIDE_ENABLE true, culling disabled, specular enabled with separate specular, and a single infinite light shining along +Z with half vector (0, 0, 1). All quads have normal (0, 0, -1). The pixel shader outputs diffuse + specular. The vertex diffuse color is green (0, 0.75, 0), vertex specular is red (0.75, 0, 0), vertex back diffuse is blue (0, 0, 0.75) and vertex back specular is magenta (0.75, 0, 0.75), all with alpha 1.0. Front light colors, scene ambient and material emission are 0, front color material sources are all from material, and the back material alpha is 1.0. Each row isolates one back lighting term; all other back light colors, the back scene ambient and the back material emission are 0: Emissive: back scene ambient (0.25, 0.25, 0.25) and back material emission (0.5, 0.5, 0.5). Ambient: back light ambient (0.5, 0.5, 0.5). Diffuse: back light diffuse (0.5, 0.5, 0.5). Specular: back light specular (0.5, 0.5, 0.5). Each column sets the row&#39;s back SET_COLOR_MATERIAL field (bits 8-15) to: material, vertex diffuse, vertex specular. All other back fields are from material. Vertex sources select the front vertex diffuse and specular colors; the vertex back colors are not used. In the Emissive row, the material cell is dark gray (0x40, 0x40, 0x40), the vertex diffuse cell is light green (0x40, 0x9F, 0x40) and the vertex specular cell is light red (0x9F, 0x40, 0x40). In the other rows, the material cells are gray (0x80, 0x80, 0x80 for Ambient and Diffuse; 0x7F, 0x7F, 0x7F for Specular), the vertex diffuse cells are green (0x00, 0x60, 0x00) and the vertex specular cells are red (0x60, 0x00, 0x00).</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_Two_Sided/BackMaterialSource.png" alt="Test result for Lighting_Two_Sided::BackMaterialSource" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Lighting_Two_Sided/BackMaterialSource.png" alt="No alpha test result for Lighting_Two_Sided::BackMaterialSource" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="BackMaterialSourceAlpha">
+    BackMaterialSourceAlpha
+    <a href="#BackMaterialSourceAlpha" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders three back facing quads with fixed function lighting, NV097_SET_LIGHT_TWO_SIDE_ENABLE true, culling disabled, and a single infinite light shining along +Z. All quads have normal (0, 0, -1). The pixel shader outputs the diffuse alpha replicated into the color channels. All light colors, scene ambient colors and material emissions are 0, and front color material sources are all from material. The back material alpha is 0.1. The vertex diffuse alpha is 0.3, vertex specular alpha is 0.5, vertex back diffuse alpha is 0.7 and vertex back specular alpha is 0.9. From left to right, the back diffuse SET_COLOR_MATERIAL field (bits 12-13) is set to: material, vertex diffuse, vertex specular. All other back fields are from material. The quads are gray levels matching the back material alpha (0x19), the vertex diffuse alpha (0x4C) and the vertex specular alpha (0x80); the vertex back alphas are not used. </p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_Two_Sided/BackMaterialSourceAlpha.png" alt="Test result for Lighting_Two_Sided::BackMaterialSourceAlpha" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Lighting_Two_Sided/BackMaterialSourceAlpha.png" alt="No alpha test result for Lighting_Two_Sided::BackMaterialSourceAlpha" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="TwoSidedLighting">
+    TwoSidedLighting
+    <a href="#TwoSidedLighting" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders four quads with fixed function lighting, culling disabled, and a single infinite light shining along +Z with diffuse (1.0, 0.0, 0.25), back ambient (0.0, 0.0, 0.25) and back diffuse (0.0, 0.75, 0.35). All material colors come from the material, the scene ambient is 0.031373, the material alpha is 1.0 and the back material alpha is 0.5. In each row, the left quad is front facing with normal (0, 0, 1) and the right quad is back facing with normal (0, 0, -1). The upper row is drawn with NV097_SET_LIGHT_TWO_SIDE_ENABLE true and the lower row with it false. Both front facing quads are opaque red (0xFF, 0x08, 0x48). With two-sided lighting enabled, the back facing quad is lit using the back light colors with the normal negated, giving (0.0, 0.75, 0.6) at half transparency, and appears teal (0x21, 0x81, 0x6E) over the background. With it disabled, the back facing quad receives only the scene ambient and is nearly black (0x08, 0x08, 0x08).</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_Two_Sided/TwoSidedLighting.png" alt="Test result for Lighting_Two_Sided::TwoSidedLighting" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Lighting_Two_Sided/TwoSidedLighting.png" alt="No alpha test result for Lighting_Two_Sided::TwoSidedLighting" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="TwoSidedVertexShader">
+    TwoSidedVertexShader
+    <a href="#TwoSidedVertexShader" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders four quads with a passthrough vertex shader, fixed function lighting disabled, culling disabled, a red diffuse color (1.0, 0.2, 0.2) and a blue back diffuse color (0.2, 0.2, 1.0). In each row, the left quad&#39;s vertices are submitted clockwise on screen (front facing) and the right quad&#39;s counterclockwise (back facing). The upper row is drawn with NV097_SET_LIGHT_TWO_SIDE_ENABLE true and the lower row with it false. With two-sided lighting enabled the back facing quad uses the back diffuse color and is blue; all other quads are red.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Lighting_Two_Sided/TwoSidedVertexShader.png" alt="Test result for Lighting_Two_Sided::TwoSidedVertexShader" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Lighting_Two_Sided/TwoSidedVertexShader.png" alt="No alpha test result for Lighting_Two_Sided::TwoSidedVertexShader" class="inline-image">
+        </div>
+    </div>
+    </div>
+</div>
+
+    <script src="../../script.js"></script>
+</body>
+</html>
