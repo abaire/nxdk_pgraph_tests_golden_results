@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <title>Color_space_convert</title>
+    <link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+
+    <div class="sidenav">
+    <a href="../../index.html"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f7/Home_%2885249%29_-_The_Noun_Project.svg" width="32" alt="Navigate to the top level" /></a>
+    </div>
+
+    <div class="page-content"><h1>Color_space_convert</h1>
+<div class="label-value-grid">
+    <div class="label">Description</div>
+    <div class="value">
+        <div class="test-description-line">Tests handling of NV097_SET_CONTROL0_COLOR_SPACE_CONVERT (bits 31:28) and raw YUV 4:2:2 texture sampling.</div>
+    </div>
+    
+    <div class="label">Suite class def</div>
+    <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/color_space_convert_tests.h#L14">src/tests/color_space_convert_tests.h</a></div>
+</div>
+
+<h2 id="BreakdownCombiner_UYVY">
+    BreakdownCombiner_UYVY
+    <a href="#BreakdownCombiner_UYVY" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Reproduces the Breakdown FMV combiner chain on a linear UYVY 8-swatch texture with COLOR_SPACE_CONVERT enabled: scales Cb by 0.80 and Cr by 0.647 around 0.5 (top row) and by 0.00 to desaturate (bottom row). Neutral swatches remain untinted and the bottom row renders pure grayscale.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_space_convert/BreakdownCombiner_UYVY.png" alt="Test result for Color_space_convert::BreakdownCombiner_UYVY" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Color_space_convert/BreakdownCombiner_UYVY.png" alt="No alpha test result for Color_space_convert::BreakdownCombiner_UYVY" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="BreakdownCombiner_YUY2">
+    BreakdownCombiner_YUY2
+    <a href="#BreakdownCombiner_YUY2" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Reproduces the Breakdown FMV combiner chain on a linear YUY2 8-swatch texture with COLOR_SPACE_CONVERT enabled: scales Cb by 0.80 and Cr by 0.647 around 0.5 (top row) and by 0.00 to desaturate (bottom row). Neutral swatches (Blk, Wht, Gry, Y0) remain untinted gray/black/white and the bottom row renders pure grayscale.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_space_convert/BreakdownCombiner_YUY2.png" alt="Test result for Color_space_convert::BreakdownCombiner_YUY2" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Color_space_convert/BreakdownCombiner_YUY2.png" alt="No alpha test result for Color_space_convert::BreakdownCombiner_YUY2" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Diffuse_OffVsOn">
+    Diffuse_OffVsOn
+    <a href="#Diffuse_OffVsOn" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Draws 8 untextured swatches of raw (Y, Cb, Cr) values via vertex diffuse with COLOR_SPACE_CONVERT disabled (top row) and enabled as CRYCB_TO_RGB (bottom row). Top row displays raw (R=Y, G=Cb, B=Cr); bottom row converts them to BT.601 studio-swing RGB (studio black/white, primaries, sub-black clamp, and super-white chroma extremes).</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_space_convert/Diffuse_OffVsOn.png" alt="Test result for Color_space_convert::Diffuse_OffVsOn" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Color_space_convert/Diffuse_OffVsOn.png" alt="No alpha test result for Color_space_convert::Diffuse_OffVsOn" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="FullRangeCrYCb">
+    FullRangeCrYCb
+    <a href="#FullRangeCrYCb" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Draws 8 swatches comparing CRYCB_TO_RGB (mode 1, studio swing) and FULL_RANGE_CRYCB_TO_RGB (mode 2, full-range BT.601 with unsigned chroma centered at 128). Top row: mode 1 on studio swatches. Middle row: mode 2 on studio swatches (Blk=(16,16,16), Wht=(235,235,235)). Bottom row: mode 2 on full-range swatches, producing (0,0,0) black, (255,255,255) white, (128,128,128) gray, and full primaries. </p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_space_convert/FullRangeCrYCb.png" alt="Test result for Color_space_convert::FullRangeCrYCb" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Color_space_convert/FullRangeCrYCb.png" alt="No alpha test result for Color_space_convert::FullRangeCrYCb" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="PipelineOrder_FogBlendAlpha">
+    PipelineOrder_FogBlendAlpha
+    <a href="#PipelineOrder_FogBlendAlpha" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Tests pipeline stage ordering relative to COLOR_SPACE_CONVERT: Top band: fog blends studio white diffuse toward studio black fog color (f=0, 0.5, 1) with CSC=0 and CSC=1, producing (0, 0, 0), (126, 127, 126), and (254, 255, 254) when CSC=1 (conversion occurs after fog). Middle band: 50% alpha-blended YCbCr red over an opaque blue (0, 0, 255) backdrop with CSC=0 and CSC=1, producing purple (127, 1, 127) over blue when CSC=1 (conversion occurs before framebuffer blending). Bottom band: alpha test &gt; 0x80 with CSC=1 on alpha 0x40, 0x80, 0xC0, discarding the first two and keeping 0xC0 (confirming alpha is preserved unmodified through CSC).</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_space_convert/PipelineOrder_FogBlendAlpha.png" alt="Test result for Color_space_convert::PipelineOrder_FogBlendAlpha" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Color_space_convert/PipelineOrder_FogBlendAlpha.png" alt="No alpha test result for Color_space_convert::PipelineOrder_FogBlendAlpha" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Stage1_YUV_WithStage0_RGB">
+    Stage1_YUV_WithStage0_RGB
+    <a href="#Stage1_YUV_WithStage0_RGB" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Binds an A8R8G8B8 swizzled texture on stage 0 and a linear YUY2 texture on stage 1 (both encoding the same 8 raw Y, Cb, Cr swatches), testing each stage individually with COLOR_SPACE_CONVERT disabled (left) and enabled (right). Both stages produce identical raw output when CSC=0 and identical RGB output when CSC=1.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_space_convert/Stage1_YUV_WithStage0_RGB.png" alt="Test result for Color_space_convert::Stage1_YUV_WithStage0_RGB" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Color_space_convert/Stage1_YUV_WithStage0_RGB.png" alt="No alpha test result for Color_space_convert::Stage1_YUV_WithStage0_RGB" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="UYVY_OffVsOn">
+    UYVY_OffVsOn
+    <a href="#UYVY_OffVsOn" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Samples a linear UYVY (LC_IMAGE_YB8CR8YA8CB8) 8-swatch texture through a passthrough combiner with COLOR_SPACE_CONVERT disabled (top row) and enabled (bottom row). Top row displays raw (R=Y, G=Cb, B=Cr), confirming UYVY texels are not converted on fetch; bottom row converts them to RGB.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_space_convert/UYVY_OffVsOn.png" alt="Test result for Color_space_convert::UYVY_OffVsOn" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Color_space_convert/UYVY_OffVsOn.png" alt="No alpha test result for Color_space_convert::UYVY_OffVsOn" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="YUV_MacropixelLuma">
+    YUV_MacropixelLuma
+    <a href="#YUV_MacropixelLuma" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Samples 4 texels (2 macropixels, u = 62..66) with distinct even/odd luma (Y0 != Y1) in both linear YUY2 (top row) and linear UYVY (bottom row) under nearest (left) and tent (right) filtering with COLOR_SPACE_CONVERT enabled. The left macropixel holds neutral chroma (Cb=128, Cr=128) with Y0=235 and Y1=16; the right macropixel holds blue chroma (Cb=240, Cr=110) with Y0=41 and Y1=200. Both formats produce identical output: nearest shows four vertical bands (254, 255, 254), (0, 0, 0), (0, 3, 253), and (183, 188, 255), confirming YA8/YB8 ordering; tent ramps smoothly across intra-macropixel luma ((125, 126, 125) at u=63, (93, 98, 255) at u=65) and cross-macropixel chroma ((0, 1, 128) at u=64).</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_space_convert/YUV_MacropixelLuma.png" alt="Test result for Color_space_convert::YUV_MacropixelLuma" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Color_space_convert/YUV_MacropixelLuma.png" alt="No alpha test result for Color_space_convert::YUV_MacropixelLuma" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="YUY2_FilterPreConvert">
+    YUY2_FilterPreConvert
+    <a href="#YUY2_FilterPreConvert" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Bilinearly filters across a sharp step in a linear YUY2 texture from (255, 128, 255) to (16, 128, 128) with COLOR_SPACE_CONVERT disabled (top row) and enabled (bottom row). At the midpoint, YCbCr filtering yields (136, 128, 192), which converts to saturated red-pink (241, 88, 139).</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_space_convert/YUY2_FilterPreConvert.png" alt="Test result for Color_space_convert::YUY2_FilterPreConvert" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Color_space_convert/YUY2_FilterPreConvert.png" alt="No alpha test result for Color_space_convert::YUY2_FilterPreConvert" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="YUY2_OffVsOn">
+    YUY2_OffVsOn
+    <a href="#YUY2_OffVsOn" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Samples a linear YUY2 (LC_IMAGE_CR8YB8CB8YA8) 8-swatch texture through a passthrough combiner with COLOR_SPACE_CONVERT disabled (top row) and enabled (bottom row). Top row displays raw (R=Y, G=Cb, B=Cr), confirming YUV texels are not converted on fetch; bottom row converts them to RGB.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Color_space_convert/YUY2_OffVsOn.png" alt="Test result for Color_space_convert::YUY2_OffVsOn" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Color_space_convert/YUY2_OffVsOn.png" alt="No alpha test result for Color_space_convert::YUY2_OffVsOn" class="inline-image">
+        </div>
+    </div>
+    </div>
+</div>
+
+    <script src="../../script.js"></script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <title>Screen_z_precision</title>
+    <link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+
+    <div class="sidenav">
+    <a href="../../index.html"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f7/Home_%2885249%29_-_The_Noun_Project.svg" width="32" alt="Navigate to the top level" /></a>
+    </div>
+
+    <div class="page-content"><h1>Screen_z_precision</h1>
+<div class="label-value-grid">
+    <div class="label">Description</div>
+    <div class="value">
+        <div class="test-description-line">Tests which 24-bit fixed point depth words result from screen space vertex z values that are one unit apart around 2^23 and 2^24, from values that are not integers, and from values at and above 2^24, on both the fixed function and the programmable vertex pipeline, and which float zeta words result when the screen z of a primitive spans several exponents.</div>
+    </div>
+    
+    <div class="label">Suite class def</div>
+    <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/screen_z_precision_tests.h#L17">src/tests/screen_z_precision_tests.h</a></div>
+</div>
+
+<h2 id="ScreenZ_FixedFunction_Assumptions">
+    ScreenZ_FixedFunction_Assumptions
+    <a href="#ScreenZ_FixedFunction_Assumptions" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Shows which viewport state the fixed function path applies to screen z. Four rows of 8 flat quads at z = 2^23 + 0 .. 7 on the fixed function path, with the x/y viewport offset 0 on every row: row 1: viewport z scale 0, viewport z offset 0, composite z scale 1; row 2: as row 1 with viewport z scale 16777215; row 3: as row 1 with viewport z offset 1000; row 4: composite z scale 256 with vertex z = z / 256. Rows 1, 2 and 4 read 800000 .. 800007: the viewport z scale is not applied and the composite matrix z row is applied exactly. Row 3 reads 8003E8 .. 8003EF: the viewport z offset is added. (The x/y viewport offset is added as well, which is why every page that draws through the fixed function path here sets it to 0.)</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Screen_z_precision/ScreenZ_FixedFunction_Assumptions.png" alt="Test result for Screen_z_precision::ScreenZ_FixedFunction_Assumptions" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Screen_z_precision/ScreenZ_FixedFunction_Assumptions.png" alt="No alpha test result for Screen_z_precision::ScreenZ_FixedFunction_Assumptions" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="ScreenZ_FixedFunction_Assumptions_ZB">
+    ScreenZ_FixedFunction_Assumptions_ZB
+    <a href="#ScreenZ_FixedFunction_Assumptions_ZB" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Screen_z_precision/ScreenZ_FixedFunction_Assumptions_ZB.png" alt="Test result for Screen_z_precision::ScreenZ_FixedFunction_Assumptions_ZB" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Screen_z_precision/ScreenZ_FixedFunction_Assumptions_ZB.png" alt="No alpha test result for Screen_z_precision::ScreenZ_FixedFunction_Assumptions_ZB" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="ScreenZ_FloatZeta_Ramps">
+    ScreenZ_FloatZeta_Ramps
+    <a href="#ScreenZ_FloatZeta_Ramps" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Draws 7 rows on a 24-bit float zeta surface (Z24S8 with NV097_SET_CONTROL0_Z_FORMAT_FLOAT, depth test ALWAYS, clip range 0 .. 1e30) with the passthrough vertex program. Each row has an 8x8 quad and a 64x8 quad whose left corners have the row&#39;s first z and whose right corners have its second z, both given as exact float zeta words (exponent in bits 23..16, 16 bit mantissa). The CPU then paints every pixel of both quads with its stored word as the color (red = bits 23..16, green = 15..8, blue = 7..0) and prints the words at the center row of the 8x8 quad, x = 0 .. 7. Every printed word is z interpolated linearly in screen space at the pixel center, x + 0.5, with the mantissa truncated to 16 bits: 0 .. 2^-17: 6A0000 6B8000 6C4000 6CC000 6D2000 6D6000 6DA000 6DE000. 2^-37 .. 0.5: 7A0000 7B8000 7C4000 7CC000 7D2000 7D6000 7DA000 7DE000. 0.5 .. 2^-37: the same words as 2^-37 .. 0.5 in reverse order. 2^-17 .. 2^-16: 6E1000 6E3000 6E5000 6E7000 6E9000 6EB000 6ED000 6EF000. 0.25 .. 0.75: 7D2000 7D6000 7DA000 7DE000 7E1000 7E3000 7E5000 7E7000. 1 .. 2^16: 8B000F 8C8006 8D4002 8DC002 8E2000 8E6000 8EA000 8EE000. 0 .. 1: 7B0000 7C8000 7D4000 7DC000 7E2000 7E6000 7EA000 7EE000. </p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Screen_z_precision/ScreenZ_FloatZeta_Ramps.png" alt="Test result for Screen_z_precision::ScreenZ_FloatZeta_Ramps" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Screen_z_precision/ScreenZ_FloatZeta_Ramps.png" alt="No alpha test result for Screen_z_precision::ScreenZ_FloatZeta_Ramps" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="ScreenZ_FloatZeta_Ramps_ZB">
+    ScreenZ_FloatZeta_Ramps_ZB
+    <a href="#ScreenZ_FloatZeta_Ramps_ZB" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Screen_z_precision/ScreenZ_FloatZeta_Ramps_ZB.png" alt="Test result for Screen_z_precision::ScreenZ_FloatZeta_Ramps_ZB" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Screen_z_precision/ScreenZ_FloatZeta_Ramps_ZB.png" alt="No alpha test result for Screen_z_precision::ScreenZ_FloatZeta_Ramps_ZB" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="ScreenZ_Precision_FixedFunction">
+    ScreenZ_Precision_FixedFunction
+    <a href="#ScreenZ_Precision_FixedFunction" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Draws 4 rows of 8 flat quads on a 24-bit fixed point zeta surface (depth test ALWAYS, depth clip 0..2^26 with clamping, no polygon offset), each quad at a different constant screen space z, and prints the zeta word at the center of each quad as 24-bit hex. The fixed function pipeline is used with identity model view, a composite matrix that produces screen coordinates with a z scale of 1 (vertex w = 1) and a zero viewport offset. Expected words: 2^23 - 4 .. 2^23 + 3, step 1: 7FFFFC 7FFFFD 7FFFFE 7FFFFF 800000 800001 800002 800003 (z is exact through 2^23). 2^24 - 8 .. 2^24 - 1, step 1: FFFFF8 .. FFFFFF, one word per unit up to the largest 24-bit word. 2^24 .. 2^24 + 14, step 2: FFFFFF for every cell (z at or above 2^24 saturates). 2^22 .. 2^22 + 3.5, step 0.5: 400000 400000 400001 400001 400002 400002 400003 400003 (fractional z truncates).</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Screen_z_precision/ScreenZ_Precision_FixedFunction.png" alt="Test result for Screen_z_precision::ScreenZ_Precision_FixedFunction" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Screen_z_precision/ScreenZ_Precision_FixedFunction.png" alt="No alpha test result for Screen_z_precision::ScreenZ_Precision_FixedFunction" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="ScreenZ_Precision_FixedFunction_ZB">
+    ScreenZ_Precision_FixedFunction_ZB
+    <a href="#ScreenZ_Precision_FixedFunction_ZB" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Screen_z_precision/ScreenZ_Precision_FixedFunction_ZB.png" alt="Test result for Screen_z_precision::ScreenZ_Precision_FixedFunction_ZB" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Screen_z_precision/ScreenZ_Precision_FixedFunction_ZB.png" alt="No alpha test result for Screen_z_precision::ScreenZ_Precision_FixedFunction_ZB" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="ScreenZ_Precision_Program">
+    ScreenZ_Precision_Program
+    <a href="#ScreenZ_Precision_Program" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>As ScreenZ_Precision_FixedFunction using the passthrough vertex program, which outputs the vertex z unchanged. The words are identical to ScreenZ_Precision_FixedFunction.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Screen_z_precision/ScreenZ_Precision_Program.png" alt="Test result for Screen_z_precision::ScreenZ_Precision_Program" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Screen_z_precision/ScreenZ_Precision_Program.png" alt="No alpha test result for Screen_z_precision::ScreenZ_Precision_Program" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="ScreenZ_Precision_Program_ZB">
+    ScreenZ_Precision_Program_ZB
+    <a href="#ScreenZ_Precision_Program_ZB" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Screen_z_precision/ScreenZ_Precision_Program_ZB.png" alt="Test result for Screen_z_precision::ScreenZ_Precision_Program_ZB" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Screen_z_precision/ScreenZ_Precision_Program_ZB.png" alt="No alpha test result for Screen_z_precision::ScreenZ_Precision_Program_ZB" class="inline-image">
+        </div>
+    </div>
+    </div>
+</div>
+
+    <script src="../../script.js"></script>
+</body>
+</html>

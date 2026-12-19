@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <title>Inline_array_attribute_alignment</title>
+    <link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+
+    <div class="sidenav">
+    <a href="../../index.html"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f7/Home_%2885249%29_-_The_Noun_Project.svg" width="32" alt="Navigate to the top level" /></a>
+    </div>
+
+    <div class="page-content"><h1>Inline_array_attribute_alignment</h1>
+<div class="label-value-grid">
+    <div class="label">Description</div>
+    <div class="value">
+        <div class="test-description-line">Tests the layout of vertex attributes within NV097_INLINE_ARRAY data when an attribute's total size is not a multiple of 4 bytes. The hardware starts every attribute on a 4-byte boundary, so the vertex stride is always a multiple of 4 bytes.</div>
+    
+        <div class="test-description-line">See</div>
+    
+        <div class="test-description-line">https://github.com/xemu-project/xemu/issues/1850</div>
+    
+        <div class="test-description-line"></div>
+    </div>
+    
+    <div class="label">Suite class def</div>
+    <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/inline_array_attribute_alignment_tests.h#L18">src/tests/inline_array_attribute_alignment_tests.h</a></div>
+</div>
+
+<h2 id="End_Packed">
+    End_Packed
+    <a href="#End_Packed" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Same as End_Padded, but the spacer is not padded, giving a vertex stride of 17, 18, 19, or 22 bytes. This matches xemu&#39;s layout prior to </p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Inline_array_attribute_alignment/End_Packed.png" alt="Test result for Inline_array_attribute_alignment::End_Packed" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Inline_array_attribute_alignment/End_Packed.png" alt="No alpha test result for Inline_array_attribute_alignment::End_Packed" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="End_Padded">
+    End_Padded
+    <a href="#End_Padded" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Same as Mid_Padded, but the spacer is placed in slot 15, after diffuse, so it only affects the vertex stride. The spacer is zero-padded to a 4-byte boundary, giving a vertex stride of 20 or 24 bytes. All 8 cells are identical to the &#34;None&#34; cell, showing that the hardware rounds the inline array vertex stride up to a multiple of 4 bytes.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Inline_array_attribute_alignment/End_Padded.png" alt="Test result for Inline_array_attribute_alignment::End_Padded" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Inline_array_attribute_alignment/End_Padded.png" alt="No alpha test result for Inline_array_attribute_alignment::End_Padded" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Mid_Packed">
+    Mid_Packed
+    <a href="#Mid_Packed" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Same as Mid_Padded, but the spacer is not padded. Diffuse immediately follows the spacer at byte 13, 14, 15, or 18, and the vertex stride is 17, 18, 19, or 22 bytes. This matches xemu&#39;s layout prior to </p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Inline_array_attribute_alignment/Mid_Packed.png" alt="Test result for Inline_array_attribute_alignment::Mid_Packed" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Inline_array_attribute_alignment/Mid_Packed.png" alt="No alpha test result for Inline_array_attribute_alignment::Mid_Packed" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Mid_Padded">
+    Mid_Padded
+    <a href="#Mid_Padded" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Draws 8 cells via NV097_INLINE_ARRAY, each a 4x4 grid of quads with a float3 screen-space position and a UB_D3D x4 diffuse color (passthrough vertex shader, final combiner outputs diffuse). Every cell except &#34;None&#34; also enables a &#34;spacer&#34; attribute in the weight slot, which sits between position and diffuse and is ignored by the shader: UB_OGL x1, x2, x3, S1 x1, x3, or S32K x1, x3. Each cell is confined to its own region via the window clip. The spacer is zero-padded to a 4-byte boundary, so diffuse starts at byte 16 (byte 20 for the 6-byte spacers) and the vertex stride is 20 or 24 bytes. All 8 cells are identical to the &#34;None&#34; cell, showing that the hardware starts each inline array attribute on a 4-byte boundary.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Inline_array_attribute_alignment/Mid_Padded.png" alt="Test result for Inline_array_attribute_alignment::Mid_Padded" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Inline_array_attribute_alignment/Mid_Padded.png" alt="No alpha test result for Inline_array_attribute_alignment::Mid_Padded" class="inline-image">
+        </div>
+    </div>
+    </div>
+</div>
+
+    <script src="../../script.js"></script>
+</body>
+</html>

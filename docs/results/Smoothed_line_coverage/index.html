@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <title>Smoothed_line_coverage</title>
+    <link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+
+    <div class="sidenav">
+    <a href="../../index.html"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f7/Home_%2885249%29_-_The_Noun_Project.svg" width="32" alt="Navigate to the top level" /></a>
+    </div>
+
+    <div class="page-content"><h1>Smoothed_line_coverage</h1>
+<div class="label-value-grid">
+    <div class="label">Description</div>
+    <div class="value">
+        <div class="test-description-line">Reads back the raw sample coverage that smoothed (NV097_SET_LINE_SMOOTH_ENABLE) 1 and 2 pixel wide lines leave in an A8R8G8B8 surface, before any downsample, at sub-pixel offsets of 0 .. 7/8 pixel, on a non-antialiased surface and on the 2x1 and 2x2 antialiased surfaces.</div>
+    </div>
+    
+    <div class="label">Suite class def</div>
+    <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/smoothed_line_coverage_tests.h#L15">src/tests/smoothed_line_coverage_tests.h</a></div>
+</div>
+
+<h2 id="SmoothedLine_AA2x1">
+    SmoothedLine_AA2x1
+    <a href="#SmoothedLine_AA2x1" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>CenterCorner2 surface (2 samples across each pixel, 1 down). Both samples of each pixel store the NonAA byte of that pixel, e.g. V w1 at k = 0 reads 5F 5F 9F 9F 00 00 and V w2 at k = 0 reads DF DF FF FF 1F 1F. H w1 cells match the NonAA page exactly.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothed_line_coverage/SmoothedLine_AA2x1.png" alt="Test result for Smoothed_line_coverage::SmoothedLine_AA2x1" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Smoothed_line_coverage/SmoothedLine_AA2x1.png" alt="No alpha test result for Smoothed_line_coverage::SmoothedLine_AA2x1" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="SmoothedLine_AA2x2">
+    SmoothedLine_AA2x2
+    <a href="#SmoothedLine_AA2x2" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>SquareOffset4 surface (2 samples across and 2 down each pixel). V cells match the 2x1 page. Both sample rows of each pixel of a horizontal line store the NonAA byte of that pixel, e.g. H w1 at k = 0 reads 7F 7F 7F 7F 00 00.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothed_line_coverage/SmoothedLine_AA2x2.png" alt="Test result for Smoothed_line_coverage::SmoothedLine_AA2x2" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Smoothed_line_coverage/SmoothedLine_AA2x2.png" alt="No alpha test result for Smoothed_line_coverage::SmoothedLine_AA2x2" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="SmoothedLine_NonAA">
+    SmoothedLine_NonAA
+    <a href="#SmoothedLine_NonAA" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Non-antialiased (AA_CENTER_1) surface. Bytes for pixels x0-1, x0, x0+1 (V) or y0-1, y0, y0+1 (H) at k = 0..7: V w1: 5F 9F 00, 3F BF 00, 1F DF 00, 00 FF 00, 00 DF 1F, 00 BF 3F, 00 9F 5F, 00 7F 7F. H w1: 7F 7F 00, 5F 9F 00, 3F BF 00, 1F DF 00, 00 FF 00, 00 DF 1F, 00 BF 3F, 00 9F 5F. V w2: DF FF 1F, BF FF 3F, 9F FF 5F, 7F FF 7F, 5F FF 9F, 3F FF BF, 1F FF DF, 00 FF FF.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Smoothed_line_coverage/SmoothedLine_NonAA.png" alt="Test result for Smoothed_line_coverage::SmoothedLine_NonAA" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Smoothed_line_coverage/SmoothedLine_NonAA.png" alt="No alpha test result for Smoothed_line_coverage::SmoothedLine_NonAA" class="inline-image">
+        </div>
+    </div>
+    </div>
+</div>
+
+    <script src="../../script.js"></script>
+</body>
+</html>

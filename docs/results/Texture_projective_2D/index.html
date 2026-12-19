@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <title>Texture_projective_2D</title>
+    <link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+
+    <div class="sidenav">
+    <a href="../../index.html"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f7/Home_%2885249%29_-_The_Noun_Project.svg" width="32" alt="Navigate to the top level" /></a>
+    </div>
+
+    <div class="page-content"><h1>Texture_projective_2D</h1>
+<div class="label-value-grid">
+    <div class="label">Description</div>
+    <div class="value">
+        <div class="test-description-line">Tests 2D projective texturing (STAGE_2D_PROJECTIVE / PS_TEXTUREMODES_PROJECTIVE2D) with explicit Q coordinate interpolation across quads and triangles.</div>
+    </div>
+    
+    <div class="label">Suite class def</div>
+    <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/texture_projective_2d_tests.h#L18">src/tests/texture_projective_2d_tests.h</a></div>
+</div>
+
+<h2 id="ExplicitQ_HorizontalCross_Bitri">
+    ExplicitQ_HorizontalCross_Bitri
+    <a href="#ExplicitQ_HorizontalCross_Bitri" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Evaluates the horizontal zero-crossing test triangulated as two triangles.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_projective_2D/ExplicitQ_HorizontalCross_Bitri.png" alt="Test result for Texture_projective_2D::ExplicitQ_HorizontalCross_Bitri" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_projective_2D/ExplicitQ_HorizontalCross_Bitri.png" alt="No alpha test result for Texture_projective_2D::ExplicitQ_HorizontalCross_Bitri" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="ExplicitQ_HorizontalCross_Quad">
+    ExplicitQ_HorizontalCross_Quad
+    <a href="#ExplicitQ_HorizontalCross_Quad" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Evaluates projective coordinate division across a horizontal zero-crossing on a quad:</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_projective_2D/ExplicitQ_HorizontalCross_Quad.png" alt="Test result for Texture_projective_2D::ExplicitQ_HorizontalCross_Quad" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_projective_2D/ExplicitQ_HorizontalCross_Quad.png" alt="No alpha test result for Texture_projective_2D::ExplicitQ_HorizontalCross_Quad" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="ExplicitQ_MixedCorners_Bitri">
+    ExplicitQ_MixedCorners_Bitri
+    <a href="#ExplicitQ_MixedCorners_Bitri" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Evaluates the mixed corner Q configuration triangulated as two triangles.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_projective_2D/ExplicitQ_MixedCorners_Bitri.png" alt="Test result for Texture_projective_2D::ExplicitQ_MixedCorners_Bitri" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_projective_2D/ExplicitQ_MixedCorners_Bitri.png" alt="No alpha test result for Texture_projective_2D::ExplicitQ_MixedCorners_Bitri" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="ExplicitQ_MixedCorners_Quad">
+    ExplicitQ_MixedCorners_Quad
+    <a href="#ExplicitQ_MixedCorners_Quad" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Evaluates projective coordinate division on a quad with mixed corner Q values:</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_projective_2D/ExplicitQ_MixedCorners_Quad.png" alt="Test result for Texture_projective_2D::ExplicitQ_MixedCorners_Quad" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_projective_2D/ExplicitQ_MixedCorners_Quad.png" alt="No alpha test result for Texture_projective_2D::ExplicitQ_MixedCorners_Quad" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="ExplicitQ_NegativeGradient_Bitri">
+    ExplicitQ_NegativeGradient_Bitri
+    <a href="#ExplicitQ_NegativeGradient_Bitri" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Evaluates the all-negative Q gradient triangulated as two triangles.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_projective_2D/ExplicitQ_NegativeGradient_Bitri.png" alt="Test result for Texture_projective_2D::ExplicitQ_NegativeGradient_Bitri" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_projective_2D/ExplicitQ_NegativeGradient_Bitri.png" alt="No alpha test result for Texture_projective_2D::ExplicitQ_NegativeGradient_Bitri" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="ExplicitQ_NegativeGradient_Quad">
+    ExplicitQ_NegativeGradient_Quad
+    <a href="#ExplicitQ_NegativeGradient_Quad" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Evaluates projective division with all-negative Q gradient (q in [-0.25, -2.0]):</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_projective_2D/ExplicitQ_NegativeGradient_Quad.png" alt="Test result for Texture_projective_2D::ExplicitQ_NegativeGradient_Quad" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_projective_2D/ExplicitQ_NegativeGradient_Quad.png" alt="No alpha test result for Texture_projective_2D::ExplicitQ_NegativeGradient_Quad" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="ExplicitQ_OpposingCorners_Bitri">
+    ExplicitQ_OpposingCorners_Bitri
+    <a href="#ExplicitQ_OpposingCorners_Bitri" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Evaluates the saddle-shaped Q surface triangulated as two triangles.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_projective_2D/ExplicitQ_OpposingCorners_Bitri.png" alt="Test result for Texture_projective_2D::ExplicitQ_OpposingCorners_Bitri" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_projective_2D/ExplicitQ_OpposingCorners_Bitri.png" alt="No alpha test result for Texture_projective_2D::ExplicitQ_OpposingCorners_Bitri" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="ExplicitQ_OpposingCorners_Quad">
+    ExplicitQ_OpposingCorners_Quad
+    <a href="#ExplicitQ_OpposingCorners_Quad" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Evaluates projective coordinate division on a saddle-shaped Q surface:</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_projective_2D/ExplicitQ_OpposingCorners_Quad.png" alt="Test result for Texture_projective_2D::ExplicitQ_OpposingCorners_Quad" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_projective_2D/ExplicitQ_OpposingCorners_Quad.png" alt="No alpha test result for Texture_projective_2D::ExplicitQ_OpposingCorners_Quad" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="ExplicitQ_PositiveGradient_Bitri">
+    ExplicitQ_PositiveGradient_Bitri
+    <a href="#ExplicitQ_PositiveGradient_Bitri" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Evaluates the all-positive Q gradient triangulated as two triangles.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_projective_2D/ExplicitQ_PositiveGradient_Bitri.png" alt="Test result for Texture_projective_2D::ExplicitQ_PositiveGradient_Bitri" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_projective_2D/ExplicitQ_PositiveGradient_Bitri.png" alt="No alpha test result for Texture_projective_2D::ExplicitQ_PositiveGradient_Bitri" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="ExplicitQ_PositiveGradient_Quad">
+    ExplicitQ_PositiveGradient_Quad
+    <a href="#ExplicitQ_PositiveGradient_Quad" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Evaluates projective division with all-positive Q gradient (q in [0.25, 2.0]):</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_projective_2D/ExplicitQ_PositiveGradient_Quad.png" alt="Test result for Texture_projective_2D::ExplicitQ_PositiveGradient_Quad" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_projective_2D/ExplicitQ_PositiveGradient_Quad.png" alt="No alpha test result for Texture_projective_2D::ExplicitQ_PositiveGradient_Quad" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="ExplicitQ_UniformSigns">
+    ExplicitQ_UniformSigns
+    <a href="#ExplicitQ_UniformSigns" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Evaluates constant Q values across 5 quads per wrap mode:</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_projective_2D/ExplicitQ_UniformSigns.png" alt="Test result for Texture_projective_2D::ExplicitQ_UniformSigns" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_projective_2D/ExplicitQ_UniformSigns.png" alt="No alpha test result for Texture_projective_2D::ExplicitQ_UniformSigns" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="ExplicitQ_UnitRatio">
+    ExplicitQ_UnitRatio
+    <a href="#ExplicitQ_UnitRatio" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Tests how the texture unit rounds s / q and t / q when the ratio is a whole number or within a few ulps of one. A passthrough vertex program writes oT0 = (c, c, 0, q) unchanged into a point sampled 256 x 128 A8R8G8B8 texture with REPEAT wrapping; every cell is a 46 x 24 pixel quad whose four vertices carry the same c and q, so nothing varies across a cell. The texture&#39;s green channel marks the s texel (0x00 at x 0, 0x80 at x 255, 0x40 elsewhere) and its blue channel the t texel (0x00 at y 0, 0x80 at y 127, 0x40 elsewhere). Near a whole number N, a ratio &gt;= N reads texel 0 and a ratio &lt; N the last texel (255 or 127); for negative N, &#34;past&#34; N means below it. Each cell prints two characters, for s and t: 0 if every pixel read texel 0, 1 if every pixel read the last texel, M if both occur, ? for any other texel. Rows 1 - 7 (s = t = q + k, ratio about 1): q bits 3E800000, 3E800001, 3EEDB6DB, 3EFFFFFF, 432AAAAB and BEAAAAAB, and a row labelled G whose q varies across the cell from 3E800000 to 3F000000. Each column adds k (-1, 0, 1, 2, 3, 4, 8, 32, 256) to the bits of q to form c. On hardware every cell of rows 1 - 6 reads 11 at k = -1. Row 3E800000 reads 00 from k = 0 on; rows 3E800001, 3EFFFFFF, 432AAAAB and BEAAAAAB read 11 at k = 0 and 00 from k = 1 on; row 3EEDB6DB reads 11 up to k = 1 and 00 from k = 2 on. Row G reads MM from k = -1 to k = 3 and 00 from k = 4 on. Rows 8 - 12 (labelled with q&#39;s bits and V or H) keep q fixed and pick the coordinate so that c / q lies just around a whole number N: -31 (q 3C64703D), +31 (q BC64703D), -6 (q BD89FF6B), -7 (q 3D649DCC) and -18 (q BC981F1E). The columns are about 64, 16, 4 and 1 ulps of N before N (closer to zero) and 1, 4, 16 and 64 ulps past it; the exact offsets are listed with kFaceRows. The &#34;ex&#34; column is a coordinate taken from an emulator&#39;s render of Texgen_normal_map ShiftVMinus (V) and ShiftHMinus (H); it is not between the -1 and +1 columns: it lies about 12 ulps past N in rows 3C64703D and BC64703D, is the +1 coordinate in row BD89FF6B (1.4 ulps), 1.7 ulps past N in row 3D649DCC, and is the +4 coordinate in row BC981F1E. On hardware row 3C64703D reads 00 in the columns before N and 11 from &#34;ex&#34; on, and row BC64703D 11 before N and 00 from &#34;ex&#34; on. Rows BD89FF6B and 3D649DCC read 00 up to the +1 column, including &#34;ex&#34;, and 11 from +4 on. Row BC981F1E reads 00 up to -1 and at +1, and 11 at &#34;ex&#34; and from +4 on. </p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_projective_2D/ExplicitQ_UnitRatio.png" alt="Test result for Texture_projective_2D::ExplicitQ_UnitRatio" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_projective_2D/ExplicitQ_UnitRatio.png" alt="No alpha test result for Texture_projective_2D::ExplicitQ_UnitRatio" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="ExplicitQ_VerticalCross_Bitri">
+    ExplicitQ_VerticalCross_Bitri
+    <a href="#ExplicitQ_VerticalCross_Bitri" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Evaluates the vertical zero-crossing test triangulated as two triangles.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_projective_2D/ExplicitQ_VerticalCross_Bitri.png" alt="Test result for Texture_projective_2D::ExplicitQ_VerticalCross_Bitri" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_projective_2D/ExplicitQ_VerticalCross_Bitri.png" alt="No alpha test result for Texture_projective_2D::ExplicitQ_VerticalCross_Bitri" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="ExplicitQ_VerticalCross_Quad">
+    ExplicitQ_VerticalCross_Quad
+    <a href="#ExplicitQ_VerticalCross_Quad" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Evaluates projective coordinate division across a vertical zero-crossing on a quad:</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_projective_2D/ExplicitQ_VerticalCross_Quad.png" alt="Test result for Texture_projective_2D::ExplicitQ_VerticalCross_Quad" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_projective_2D/ExplicitQ_VerticalCross_Quad.png" alt="No alpha test result for Texture_projective_2D::ExplicitQ_VerticalCross_Quad" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="ExplicitQ_ZeroCorner_Bitri">
+    ExplicitQ_ZeroCorner_Bitri
+    <a href="#ExplicitQ_ZeroCorner_Bitri" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Evaluates the single zero corner configuration triangulated as two triangles.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_projective_2D/ExplicitQ_ZeroCorner_Bitri.png" alt="Test result for Texture_projective_2D::ExplicitQ_ZeroCorner_Bitri" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_projective_2D/ExplicitQ_ZeroCorner_Bitri.png" alt="No alpha test result for Texture_projective_2D::ExplicitQ_ZeroCorner_Bitri" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="ExplicitQ_ZeroCorner_Quad">
+    ExplicitQ_ZeroCorner_Quad
+    <a href="#ExplicitQ_ZeroCorner_Quad" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Evaluates projective division with three corners at q = 1.0 and BL corner at q = 0.0:</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_projective_2D/ExplicitQ_ZeroCorner_Quad.png" alt="Test result for Texture_projective_2D::ExplicitQ_ZeroCorner_Quad" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_projective_2D/ExplicitQ_ZeroCorner_Quad.png" alt="No alpha test result for Texture_projective_2D::ExplicitQ_ZeroCorner_Quad" class="inline-image">
+        </div>
+    </div>
+    </div>
+</div>
+
+    <script src="../../script.js"></script>
+</body>
+</html>
