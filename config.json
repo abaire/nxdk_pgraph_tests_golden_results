@@ -2215,6 +2215,14 @@
       "DepthFmt_z24_Cy_FZy_Mef1002",
       "DepthFmt_z24_Cy_FZy_Mef1002_ZB"
     ],
+    "Fog_exceptional_value": [
+      "VshFogGrad-exp",
+      "VshFogGrad-exp2",
+      "VshFogGrad-exp2_abs",
+      "VshFogGrad-exp_abs",
+      "VshFogGrad-linear",
+      "VshFogGrad-linear_abs"
+    ],
     "Front_face": [
       "FrontFace_0x00_CF_B",
       "FrontFace_0x00_CF_F",
