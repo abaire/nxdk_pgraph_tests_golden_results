@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <title>Alpha_test_stencil</title>
+    <link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+
+    <div class="sidenav">
+    <a href="../../index.html"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f7/Home_%2885249%29_-_The_Noun_Project.svg" width="32" alt="Navigate to the top level" /></a>
+    </div>
+
+    <div class="page-content"><h1>Alpha_test_stencil</h1>
+<div class="label-value-grid">
+    <div class="label">Description</div>
+    <div class="value">
+        <div class="test-description-line">Tests whether fragments rejected by the alpha test still apply stencil operations.</div>
+    
+        <div class="test-description-line">Each test clears the color buffer to dark blue and the stencil buffer to 0, then draws five red patches with NV097_SET_STENCIL_FUNC ALWAYS and an INCR stencil operation, using a different alpha test configuration for each patch. A green quad is then drawn across all patches with the stencil function EQUAL 1, so green marks pixels whose stencil value was incremented, red marks pixels whose color was written without a stencil change, and blue marks pixels where neither changed.</div>
+    </div>
+    
+    <div class="label">Suite class def</div>
+    <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/alpha_test_stencil_tests.h#L20">src/tests/alpha_test_stencil_tests.h</a></div>
+</div>
+
+<h2 id="DepthFail_ZFail">
+    DepthFail_ZFail
+    <a href="#DepthFail_ZFail" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Depth test LEQUAL with depth writes disabled and the depth buffer cleared to 0, so every patch fails the depth test. The stencil ZFAIL operation is INCR. On hardware, Off a=00 and GT a=40 are green, while GT a=00, GT a=08, and Never are blue: fragments rejected by the alpha test do not apply the ZFAIL operation. </p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Alpha_test_stencil/DepthFail_ZFail.png" alt="Test result for Alpha_test_stencil::DepthFail_ZFail" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Alpha_test_stencil/DepthFail_ZFail.png" alt="No alpha test result for Alpha_test_stencil::DepthFail_ZFail" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="DepthOff_ZPass">
+    DepthOff_ZPass
+    <a href="#DepthOff_ZPass" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Depth test disabled. The stencil ZPASS operation is INCR. On hardware, Off a=00 and GT a=40 are green, while GT a=00, GT a=08, and Never are blue: fragments rejected by the alpha test write neither color nor stencil.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Alpha_test_stencil/DepthOff_ZPass.png" alt="Test result for Alpha_test_stencil::DepthOff_ZPass" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Alpha_test_stencil/DepthOff_ZPass.png" alt="No alpha test result for Alpha_test_stencil::DepthOff_ZPass" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="DepthPass_ZPass">
+    DepthPass_ZPass
+    <a href="#DepthPass_ZPass" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Depth test LEQUAL with depth writes disabled and the depth buffer cleared to the maximum value, so every patch passes the depth test. The stencil ZPASS operation is INCR. On hardware, Off a=00 and GT a=40 are green, while GT a=00, GT a=08, and Never are blue: fragments rejected by the alpha test write neither color nor stencil.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Alpha_test_stencil/DepthPass_ZPass.png" alt="Test result for Alpha_test_stencil::DepthPass_ZPass" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Alpha_test_stencil/DepthPass_ZPass.png" alt="No alpha test result for Alpha_test_stencil::DepthPass_ZPass" class="inline-image">
+        </div>
+    </div>
+    </div>
+</div>
+
+    <script src="../../script.js"></script>
+</body>
+</html>

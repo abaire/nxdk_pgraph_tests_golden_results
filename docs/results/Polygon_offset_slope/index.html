@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <title>Polygon_offset_slope</title>
+    <link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+
+    <div class="sidenav">
+    <a href="../../index.html"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f7/Home_%2885249%29_-_The_Noun_Project.svg" width="32" alt="Navigate to the top level" /></a>
+    </div>
+
+    <div class="page-content"><h1>Polygon_offset_slope</h1>
+<div class="label-value-grid">
+    <div class="label">Description</div>
+    <div class="value">
+        <div class="test-description-line">Tests the slope term (NV097_SET_POLYGON_OFFSET_SCALE_FACTOR) of the polygon offset on 24-bit fixed point depth for a sweep of small depth gradients and a sweep of factors, with a constant bias of 0.</div>
+    </div>
+    
+    <div class="label">Suite class def</div>
+    <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/polygon_offset_slope_tests.h#L16">src/tests/polygon_offset_slope_tests.h</a></div>
+</div>
+
+<h2 id="PolygonOffset_Factor_Sweep">
+    PolygonOffset_Factor_Sweep
+    <a href="#PolygonOffset_Factor_Sweep" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>As PolygonOffset_Slope_Sweep, but every tile has a total depth change of 16 zeta units over its 16 pixels (slope 1 per pixel) and the factor of the left tile is k / 4 for k = 0 to 15. The three rows use the same three gradient directions. The printed value is the offset added to the center of the tile. All three rows read 0 0 1 1 1 1 2 2 2 2 3 3 3 3 4 4, i.e. factor * slope rounded to the nearest integer with halves rounded up. With half-integer pixel centers the unoffset depth at the sampled pixel has a fractional part of 0.5, so this is equally consistent with the exact offset being added before the final depth is truncated.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Polygon_offset_slope/PolygonOffset_Factor_Sweep.png" alt="Test result for Polygon_offset_slope::PolygonOffset_Factor_Sweep" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Polygon_offset_slope/PolygonOffset_Factor_Sweep.png" alt="No alpha test result for Polygon_offset_slope::PolygonOffset_Factor_Sweep" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="PolygonOffset_Factor_Sweep_ZB">
+    PolygonOffset_Factor_Sweep_ZB
+    <a href="#PolygonOffset_Factor_Sweep_ZB" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Polygon_offset_slope/PolygonOffset_Factor_Sweep_ZB.png" alt="Test result for Polygon_offset_slope::PolygonOffset_Factor_Sweep_ZB" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Polygon_offset_slope/PolygonOffset_Factor_Sweep_ZB.png" alt="No alpha test result for Polygon_offset_slope::PolygonOffset_Factor_Sweep_ZB" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="PolygonOffset_Slope_Sweep">
+    PolygonOffset_Slope_Sweep
+    <a href="#PolygonOffset_Slope_Sweep" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Draws, on a 24-bit fixed point zeta surface (passthrough vertex program, vertex w = 1, depth test ALWAYS, depth clip 0..2^24, polygon offset fill enabled, bias 0) pairs of 16x16 pixel tiles. Both tiles of a pair have the same depth gradient; the left one is drawn with NV097_SET_POLYGON_OFFSET_SCALE_FACTOR = 16, the right one with 0. The gradient (total depth change over the tile, in zeta units) is k, for k = 0 to 15, i.e. a slope of k / 16 per pixel. There are three rows of 16 pairs: depth increasing downward, depth increasing to the right, and depth decreasing downward (total change -k). The printed value for each pair is the zeta word at the tile center minus the zeta word at the center of its twin, so it is the offset the hardware added for that slope. All 48 tiles are drawn, and every row reads 0 1 2 ... 15 (offset = factor * |slope| exactly), identical for the dy+, dx+ and dy- rows.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Polygon_offset_slope/PolygonOffset_Slope_Sweep.png" alt="Test result for Polygon_offset_slope::PolygonOffset_Slope_Sweep" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Polygon_offset_slope/PolygonOffset_Slope_Sweep.png" alt="No alpha test result for Polygon_offset_slope::PolygonOffset_Slope_Sweep" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="PolygonOffset_Slope_Sweep_ZB">
+    PolygonOffset_Slope_Sweep_ZB
+    <a href="#PolygonOffset_Slope_Sweep_ZB" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Polygon_offset_slope/PolygonOffset_Slope_Sweep_ZB.png" alt="Test result for Polygon_offset_slope::PolygonOffset_Slope_Sweep_ZB" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Polygon_offset_slope/PolygonOffset_Slope_Sweep_ZB.png" alt="No alpha test result for Polygon_offset_slope::PolygonOffset_Slope_Sweep_ZB" class="inline-image">
+        </div>
+    </div>
+    </div>
+</div>
+
+    <script src="../../script.js"></script>
+</body>
+</html>

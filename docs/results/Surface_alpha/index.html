@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <title>Surface_alpha</title>
+    <link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+
+    <div class="sidenav">
+    <a href="../../index.html"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f7/Home_%2885249%29_-_The_Noun_Project.svg" width="32" alt="Navigate to the top level" /></a>
+    </div>
+
+    <div class="page-content"><h1>Surface_alpha</h1>
+<div class="label-value-grid">
+    <div class="label">Description</div>
+    <div class="value">
+        <div class="test-description-line">Tests how surface color formats without a full alpha channel (X1R5G5B5, R5G6B5, X8R8G8B8, X1A7R8G8B8) interact with destination alpha blend factors, and which alpha bits they store in memory. A8R8G8B8 is included as a control.</div>
+    </div>
+    
+    <div class="label">Suite class def</div>
+    <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/surface_alpha_tests.h#L11">src/tests/surface_alpha_tests.h</a></div>
+</div>
+
+<h2 id="1-DstAlphaAsDst_ARGB8">
+    1-DstAlphaAsDst_ARGB8
+    <a href="#1-DstAlphaAsDst_ARGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders four 128x128 cells into a NV097_SET_SURFACE_FORMAT_COLOR_LE_A8R8G8B8 surface. Each cell is first filled with blending disabled with RGB 0xFFFF00 and the background alpha (Ad) printed above it. An opaque white quad is then blended over each cell with blend equation ADD, sfactor ZERO and dfactor ONE_MINUS_DST_ALPHA, so each cell&#39;s color is the background RGB multiplied by one minus the destination alpha that the blend unit reads. The surface is drawn to the backbuffer with alpha forced to 1.0, so only the color channels are shown. Cells are separated by opaque dark grey. On hardware, the cells are 0xFFFF00, 0xBFBF00, 0x7F7F00 and 0x000000.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/1-DstAlphaAsDst_ARGB8.png" alt="Test result for Surface_alpha::1-DstAlphaAsDst_ARGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/1-DstAlphaAsDst_ARGB8.png" alt="No alpha test result for Surface_alpha::1-DstAlphaAsDst_ARGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="1-DstAlphaAsDst_R5G6B5">
+    1-DstAlphaAsDst_R5G6B5
+    <a href="#1-DstAlphaAsDst_R5G6B5" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders four 128x128 cells into a NV097_SET_SURFACE_FORMAT_COLOR_LE_R5G6B5 surface. Each cell is first filled with blending disabled with RGB 0xFFFF00 and the background alpha (Ad) printed above it. An opaque white quad is then blended over each cell with blend equation ADD, sfactor ZERO and dfactor ONE_MINUS_DST_ALPHA, so each cell&#39;s color is the background RGB multiplied by one minus the destination alpha that the blend unit reads. The surface is drawn to the backbuffer with alpha forced to 1.0, so only the color channels are shown. Cells are separated by opaque dark grey. On hardware, every cell is black regardless of Ad.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/1-DstAlphaAsDst_R5G6B5.png" alt="Test result for Surface_alpha::1-DstAlphaAsDst_R5G6B5" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/1-DstAlphaAsDst_R5G6B5.png" alt="No alpha test result for Surface_alpha::1-DstAlphaAsDst_R5G6B5" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="1-DstAlphaAsDst_X_O1RGB5">
+    1-DstAlphaAsDst_X_O1RGB5
+    <a href="#1-DstAlphaAsDst_X_O1RGB5" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders four 128x128 cells into a NV097_SET_SURFACE_FORMAT_COLOR_LE_X1R5G5B5_O1R5G5B5 surface. Each cell is first filled with blending disabled with RGB 0xFFFF00 and the background alpha (Ad) printed above it. An opaque white quad is then blended over each cell with blend equation ADD, sfactor ZERO and dfactor ONE_MINUS_DST_ALPHA, so each cell&#39;s color is the background RGB multiplied by one minus the destination alpha that the blend unit reads. The surface is drawn to the backbuffer with alpha forced to 1.0, so only the color channels are shown. Cells are separated by opaque dark grey. On hardware, every cell is black regardless of Ad.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/1-DstAlphaAsDst_X_O1RGB5.png" alt="Test result for Surface_alpha::1-DstAlphaAsDst_X_O1RGB5" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/1-DstAlphaAsDst_X_O1RGB5.png" alt="No alpha test result for Surface_alpha::1-DstAlphaAsDst_X_O1RGB5" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="1-DstAlphaAsDst_X_ORGB8">
+    1-DstAlphaAsDst_X_ORGB8
+    <a href="#1-DstAlphaAsDst_X_ORGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders four 128x128 cells into a NV097_SET_SURFACE_FORMAT_COLOR_LE_X8R8G8B8_O8R8G8B8 surface. Each cell is first filled with blending disabled with RGB 0xFFFF00 and the background alpha (Ad) printed above it. An opaque white quad is then blended over each cell with blend equation ADD, sfactor ZERO and dfactor ONE_MINUS_DST_ALPHA, so each cell&#39;s color is the background RGB multiplied by one minus the destination alpha that the blend unit reads. The surface is drawn to the backbuffer with alpha forced to 1.0, so only the color channels are shown. Cells are separated by opaque dark grey. On hardware, every cell is black regardless of Ad.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/1-DstAlphaAsDst_X_ORGB8.png" alt="Test result for Surface_alpha::1-DstAlphaAsDst_X_ORGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/1-DstAlphaAsDst_X_ORGB8.png" alt="No alpha test result for Surface_alpha::1-DstAlphaAsDst_X_ORGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="1-DstAlphaAsDst_X_Z1RGB5">
+    1-DstAlphaAsDst_X_Z1RGB5
+    <a href="#1-DstAlphaAsDst_X_Z1RGB5" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders four 128x128 cells into a NV097_SET_SURFACE_FORMAT_COLOR_LE_X1R5G5B5_Z1R5G5B5 surface. Each cell is first filled with blending disabled with RGB 0xFFFF00 and the background alpha (Ad) printed above it. An opaque white quad is then blended over each cell with blend equation ADD, sfactor ZERO and dfactor ONE_MINUS_DST_ALPHA, so each cell&#39;s color is the background RGB multiplied by one minus the destination alpha that the blend unit reads. The surface is drawn to the backbuffer with alpha forced to 1.0, so only the color channels are shown. Cells are separated by opaque dark grey. On hardware, every cell is black regardless of Ad.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/1-DstAlphaAsDst_X_Z1RGB5.png" alt="Test result for Surface_alpha::1-DstAlphaAsDst_X_Z1RGB5" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/1-DstAlphaAsDst_X_Z1RGB5.png" alt="No alpha test result for Surface_alpha::1-DstAlphaAsDst_X_Z1RGB5" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="1-DstAlphaAsDst_X_ZRGB8">
+    1-DstAlphaAsDst_X_ZRGB8
+    <a href="#1-DstAlphaAsDst_X_ZRGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders four 128x128 cells into a NV097_SET_SURFACE_FORMAT_COLOR_LE_X8R8G8B8_Z8R8G8B8 surface. Each cell is first filled with blending disabled with RGB 0xFFFF00 and the background alpha (Ad) printed above it. An opaque white quad is then blended over each cell with blend equation ADD, sfactor ZERO and dfactor ONE_MINUS_DST_ALPHA, so each cell&#39;s color is the background RGB multiplied by one minus the destination alpha that the blend unit reads. The surface is drawn to the backbuffer with alpha forced to 1.0, so only the color channels are shown. Cells are separated by opaque dark grey. On hardware, every cell is black regardless of Ad.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/1-DstAlphaAsDst_X_ZRGB8.png" alt="Test result for Surface_alpha::1-DstAlphaAsDst_X_ZRGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/1-DstAlphaAsDst_X_ZRGB8.png" alt="No alpha test result for Surface_alpha::1-DstAlphaAsDst_X_ZRGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="1-DstAlphaAsDst_XA_O1A7RGB8">
+    1-DstAlphaAsDst_XA_O1A7RGB8
+    <a href="#1-DstAlphaAsDst_XA_O1A7RGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders four 128x128 cells into a NV097_SET_SURFACE_FORMAT_COLOR_LE_X1A7R8G8B8_O1A7R8G8B8 surface. Each cell is first filled with blending disabled with RGB 0xFFFF00 and the background alpha (Ad) printed above it. An opaque white quad is then blended over each cell with blend equation ADD, sfactor ZERO and dfactor ONE_MINUS_DST_ALPHA, so each cell&#39;s color is the background RGB multiplied by one minus the destination alpha that the blend unit reads. The surface is drawn to the backbuffer with alpha forced to 1.0, so only the color channels are shown. Cells are separated by opaque dark grey. On hardware, the cells are 0xFFFF00, 0xBFBF00, 0x7E7E00 and 0x000000.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/1-DstAlphaAsDst_XA_O1A7RGB8.png" alt="Test result for Surface_alpha::1-DstAlphaAsDst_XA_O1A7RGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/1-DstAlphaAsDst_XA_O1A7RGB8.png" alt="No alpha test result for Surface_alpha::1-DstAlphaAsDst_XA_O1A7RGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="1-DstAlphaAsDst_XA_Z1A7RGB8">
+    1-DstAlphaAsDst_XA_Z1A7RGB8
+    <a href="#1-DstAlphaAsDst_XA_Z1A7RGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders four 128x128 cells into a NV097_SET_SURFACE_FORMAT_COLOR_LE_X1A7R8G8B8_Z1A7R8G8B8 surface. Each cell is first filled with blending disabled with RGB 0xFFFF00 and the background alpha (Ad) printed above it. An opaque white quad is then blended over each cell with blend equation ADD, sfactor ZERO and dfactor ONE_MINUS_DST_ALPHA, so each cell&#39;s color is the background RGB multiplied by one minus the destination alpha that the blend unit reads. The surface is drawn to the backbuffer with alpha forced to 1.0, so only the color channels are shown. Cells are separated by opaque dark grey. On hardware, the cells are 0xFFFF00, 0xBFBF00, 0x7E7E00 and 0x000000.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/1-DstAlphaAsDst_XA_Z1A7RGB8.png" alt="Test result for Surface_alpha::1-DstAlphaAsDst_XA_Z1A7RGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/1-DstAlphaAsDst_XA_Z1A7RGB8.png" alt="No alpha test result for Surface_alpha::1-DstAlphaAsDst_XA_Z1A7RGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="AlphaRamp_ARGB8">
+    AlphaRamp_ARGB8
+    <a href="#AlphaRamp_ARGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders 16 cells into a NV097_SET_SURFACE_FORMAT_COLOR_LE_A8R8G8B8 surface. Each cell is filled with blending disabled with RGB 0x000000 and the background alpha printed as A next to it. After the GPU is idle, the CPU reads the stored alpha byte (the top byte of the pixel word) of each cell and prints it as S. An opaque white quad is then blended over each cell with blend equation ADD, sfactor DST_ALPHA and dfactor ZERO, and the stored alpha byte is read again and printed as B. The surface is drawn to the backbuffer with alpha forced to 1.0, so each cell&#39;s grey level is the destination alpha used by the blend. On hardware, S and B equal A in every cell, and each cell&#39;s grey level is A.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/AlphaRamp_ARGB8.png" alt="Test result for Surface_alpha::AlphaRamp_ARGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/AlphaRamp_ARGB8.png" alt="No alpha test result for Surface_alpha::AlphaRamp_ARGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="AlphaRamp_XA_O1A7RGB8">
+    AlphaRamp_XA_O1A7RGB8
+    <a href="#AlphaRamp_XA_O1A7RGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders 16 cells into a NV097_SET_SURFACE_FORMAT_COLOR_LE_X1A7R8G8B8_O1A7R8G8B8 surface. Each cell is filled with blending disabled with RGB 0x000000 and the background alpha printed as A next to it. After the GPU is idle, the CPU reads the stored alpha byte (the top byte of the pixel word) of each cell and prints it as S. An opaque white quad is then blended over each cell with blend equation ADD, sfactor DST_ALPHA and dfactor ZERO, and the stored alpha byte is read again and printed as B. The surface is drawn to the backbuffer with alpha forced to 1.0, so each cell&#39;s grey level is the destination alpha used by the blend. On hardware, S is 0x80 ORed with A shifted right by one bit (0x00 is 0x80, 0x80 is 0xC0) and B equals S. The cell grey levels are identical to AlphaRamp_XA_Z1A7RGB8, so the set top bit does not change the destination alpha used by the blend.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/AlphaRamp_XA_O1A7RGB8.png" alt="Test result for Surface_alpha::AlphaRamp_XA_O1A7RGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/AlphaRamp_XA_O1A7RGB8.png" alt="No alpha test result for Surface_alpha::AlphaRamp_XA_O1A7RGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="AlphaRamp_XA_Z1A7RGB8">
+    AlphaRamp_XA_Z1A7RGB8
+    <a href="#AlphaRamp_XA_Z1A7RGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders 16 cells into a NV097_SET_SURFACE_FORMAT_COLOR_LE_X1A7R8G8B8_Z1A7R8G8B8 surface. Each cell is filled with blending disabled with RGB 0x000000 and the background alpha printed as A next to it. After the GPU is idle, the CPU reads the stored alpha byte (the top byte of the pixel word) of each cell and prints it as S. An opaque white quad is then blended over each cell with blend equation ADD, sfactor DST_ALPHA and dfactor ZERO, and the stored alpha byte is read again and printed as B. The surface is drawn to the backbuffer with alpha forced to 1.0, so each cell&#39;s grey level is the destination alpha used by the blend. On hardware, S is A shifted right by one bit (0x80 is 0x40, 0xFF is 0x7F) and B equals S. The cell grey levels, in A order, are 0x00, 0x00, 0x02, 0x02, 0x3E, 0x40, 0x40, 0x7E, 0x7E, 0x81, 0x81, 0xBF, 0xC1, 0xFD, 0xFF and 0xFF: the stored 7-bit value shifted left by one with its top bit copied into bit 0.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/AlphaRamp_XA_Z1A7RGB8.png" alt="Test result for Surface_alpha::AlphaRamp_XA_Z1A7RGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/AlphaRamp_XA_Z1A7RGB8.png" alt="No alpha test result for Surface_alpha::AlphaRamp_XA_Z1A7RGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Backbuffer_X_ORGB8">
+    Backbuffer_X_ORGB8
+    <a href="#Backbuffer_X_ORGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Sets the framebuffer&#39;s own surface format to NV097_SET_SURFACE_FORMAT_COLOR_LE_X8R8G8B8_O8R8G8B8 and clears its color with CLEAR_SURFACE to 0x80404040. A band across the lower part of the screen is drawn with blending disabled, alpha 0x80 and RGB 0x2040C0. Vertical bars with RGB 0xFFFF00 are then blended over the cleared area and the band with blend equation ADD, SRC_ALPHA, DST_ALPHA: one pass each with the source alpha printed above the bar, and a fifth bar drawn four times with source alpha 0x00. The framebuffer format is set back to A8R8G8B8 before the text is drawn. The saved image holds the alpha byte stored in the framebuffer. On hardware, outside the bars the cleared area is 0x404040 and the band is 0x2040C0. The A 0x00 bar and the bar drawn four times with A 0x00 leave both unchanged. The other bars add the bar color scaled by As to the unchanged destination: over the cleared area they are 0x808040, 0xC0C040 and 0xFFFF40, and over the band 0x6080C0, 0xA0C0C0 and 0xFFFFC0. Every pixel of the saved image has alpha 0xFF.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/Backbuffer_X_ORGB8.png" alt="Test result for Surface_alpha::Backbuffer_X_ORGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/Backbuffer_X_ORGB8.png" alt="No alpha test result for Surface_alpha::Backbuffer_X_ORGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Backbuffer_X_ZRGB8">
+    Backbuffer_X_ZRGB8
+    <a href="#Backbuffer_X_ZRGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Sets the framebuffer&#39;s own surface format to NV097_SET_SURFACE_FORMAT_COLOR_LE_X8R8G8B8_Z8R8G8B8 and clears its color with CLEAR_SURFACE to 0x80404040. A band across the lower part of the screen is drawn with blending disabled, alpha 0x80 and RGB 0x2040C0. Vertical bars with RGB 0xFFFF00 are then blended over the cleared area and the band with blend equation ADD, SRC_ALPHA, DST_ALPHA: one pass each with the source alpha printed above the bar, and a fifth bar drawn four times with source alpha 0x00. The framebuffer format is set back to A8R8G8B8 before the text is drawn. The saved image holds the alpha byte stored in the framebuffer. On hardware, apart from the title text the color channels match Backbuffer_X_ORGB8. Outside the bars the cleared area is 0x404040 and the band is 0x2040C0. The A 0x00 bar and the bar drawn four times with A 0x00 leave both unchanged. The other bars add the bar color scaled by As to the unchanged destination: over the cleared area they are 0x808040, 0xC0C040 and 0xFFFF40, and over the band 0x6080C0, 0xA0C0C0 and 0xFFFFC0. Every pixel of the saved image has alpha 0x00.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/Backbuffer_X_ZRGB8.png" alt="Test result for Surface_alpha::Backbuffer_X_ZRGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/Backbuffer_X_ZRGB8.png" alt="No alpha test result for Surface_alpha::Backbuffer_X_ZRGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="DepthStencil_ARGB8">
+    DepthStencil_ARGB8
+    <a href="#DepthStencil_ARGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>The CPU fills a 256x64 NV097_SET_SURFACE_FORMAT_COLOR_LE_A8R8G8B8 surface with the pixel word 0x5A203040 and its own Z24S8 zeta surface with 0xFFFFFF00 (depth maximum, stencil 0). Stencil test ALWAYS with ZPASS INCR and write mask 0xFF is enabled. A red quad with alpha 0x80 is drawn at depth 0 over each 64x64 quarter. From left to right: depth test LESS with depth writes and logic ops disabled; depth test LESS with depth writes and logic op XOR; depth test disabled and logic ops disabled; depth test disabled and logic op XOR. After the GPU is idle, the CPU reads the color and zeta words at the center of each quarter and prints them in hex. The left image shows the surface&#39;s color channels with alpha forced to 1.0, the right image is a greyscale map of the stored alpha byte. On hardware, the color words are 0x80FF0000, 0xDADF3040, 0x80FF0000 and 0xDADF3040, and the zeta words are 0xDC87FC01 where the depth test is enabled and 0xFFFFFF01 where it is not. The stencil is incremented exactly once in every quarter.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/DepthStencil_ARGB8.png" alt="Test result for Surface_alpha::DepthStencil_ARGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/DepthStencil_ARGB8.png" alt="No alpha test result for Surface_alpha::DepthStencil_ARGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="DepthStencil_X_ORGB8">
+    DepthStencil_X_ORGB8
+    <a href="#DepthStencil_X_ORGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>The CPU fills a 256x64 NV097_SET_SURFACE_FORMAT_COLOR_LE_X8R8G8B8_O8R8G8B8 surface with the pixel word 0x5A203040 and its own Z24S8 zeta surface with 0xFFFFFF00 (depth maximum, stencil 0). Stencil test ALWAYS with ZPASS INCR and write mask 0xFF is enabled. A red quad with alpha 0x80 is drawn at depth 0 over each 64x64 quarter. From left to right: depth test LESS with depth writes and logic ops disabled; depth test LESS with depth writes and logic op XOR; depth test disabled and logic ops disabled; depth test disabled and logic op XOR. After the GPU is idle, the CPU reads the color and zeta words at the center of each quarter and prints them in hex. The left image shows the surface&#39;s color channels with alpha forced to 1.0, the right image is a greyscale map of the stored alpha byte. On hardware, the color words are 0xFFFF0000, 0xFFDF3040, 0xFFFF0000 and 0xFFDF3040: the RGB bytes follow the logic op and the top byte is 0xFF in every quarter. The zeta words are 0xDC87FC01 where the depth test is enabled and 0xFFFFFF01 where it is not. The stencil is incremented exactly once in every quarter.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/DepthStencil_X_ORGB8.png" alt="Test result for Surface_alpha::DepthStencil_X_ORGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/DepthStencil_X_ORGB8.png" alt="No alpha test result for Surface_alpha::DepthStencil_X_ORGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="DepthStencil_X_ZRGB8">
+    DepthStencil_X_ZRGB8
+    <a href="#DepthStencil_X_ZRGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>The CPU fills a 256x64 NV097_SET_SURFACE_FORMAT_COLOR_LE_X8R8G8B8_Z8R8G8B8 surface with the pixel word 0x5A203040 and its own Z24S8 zeta surface with 0xFFFFFF00 (depth maximum, stencil 0). Stencil test ALWAYS with ZPASS INCR and write mask 0xFF is enabled. A red quad with alpha 0x80 is drawn at depth 0 over each 64x64 quarter. From left to right: depth test LESS with depth writes and logic ops disabled; depth test LESS with depth writes and logic op XOR; depth test disabled and logic ops disabled; depth test disabled and logic op XOR. After the GPU is idle, the CPU reads the color and zeta words at the center of each quarter and prints them in hex. The left image shows the surface&#39;s color channels with alpha forced to 1.0, the right image is a greyscale map of the stored alpha byte. On hardware, the color words are 0x00FF0000, 0x00DF3040, 0x00FF0000 and 0x00DF3040: the RGB bytes follow the logic op and the top byte is 0x00 in every quarter. The zeta words are 0xDC87FC01 where the depth test is enabled and 0xFFFFFF01 where it is not. The stencil is incremented exactly once in every quarter.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/DepthStencil_X_ZRGB8.png" alt="Test result for Surface_alpha::DepthStencil_X_ZRGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/DepthStencil_X_ZRGB8.png" alt="No alpha test result for Surface_alpha::DepthStencil_X_ZRGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="DstAlphaAsDst_ARGB8">
+    DstAlphaAsDst_ARGB8
+    <a href="#DstAlphaAsDst_ARGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders four 128x128 cells into a NV097_SET_SURFACE_FORMAT_COLOR_LE_A8R8G8B8 surface. Each cell is first filled with blending disabled with RGB 0xFFFF00 and the background alpha (Ad) printed above it. An opaque white quad is then blended over each cell with blend equation ADD, sfactor ZERO and dfactor DST_ALPHA, so each cell&#39;s color is the background RGB multiplied by the destination alpha that the blend unit reads. The surface is drawn to the backbuffer with alpha forced to 1.0, so only the color channels are shown. Cells are separated by opaque dark grey. On hardware, the cells are 0x000000, 0x404000, 0x808000 and 0xFFFF00.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/DstAlphaAsDst_ARGB8.png" alt="Test result for Surface_alpha::DstAlphaAsDst_ARGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/DstAlphaAsDst_ARGB8.png" alt="No alpha test result for Surface_alpha::DstAlphaAsDst_ARGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="DstAlphaAsDst_R5G6B5">
+    DstAlphaAsDst_R5G6B5
+    <a href="#DstAlphaAsDst_R5G6B5" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders four 128x128 cells into a NV097_SET_SURFACE_FORMAT_COLOR_LE_R5G6B5 surface. Each cell is first filled with blending disabled with RGB 0xFFFF00 and the background alpha (Ad) printed above it. An opaque white quad is then blended over each cell with blend equation ADD, sfactor ZERO and dfactor DST_ALPHA, so each cell&#39;s color is the background RGB multiplied by the destination alpha that the blend unit reads. The surface is drawn to the backbuffer with alpha forced to 1.0, so only the color channels are shown. Cells are separated by opaque dark grey. On hardware, every cell is the full background color 0xFFFF00 regardless of Ad: the blend unit reads a destination alpha of 1.0.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/DstAlphaAsDst_R5G6B5.png" alt="Test result for Surface_alpha::DstAlphaAsDst_R5G6B5" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/DstAlphaAsDst_R5G6B5.png" alt="No alpha test result for Surface_alpha::DstAlphaAsDst_R5G6B5" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="DstAlphaAsDst_X_O1RGB5">
+    DstAlphaAsDst_X_O1RGB5
+    <a href="#DstAlphaAsDst_X_O1RGB5" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders four 128x128 cells into a NV097_SET_SURFACE_FORMAT_COLOR_LE_X1R5G5B5_O1R5G5B5 surface. Each cell is first filled with blending disabled with RGB 0xFFFF00 and the background alpha (Ad) printed above it. An opaque white quad is then blended over each cell with blend equation ADD, sfactor ZERO and dfactor DST_ALPHA, so each cell&#39;s color is the background RGB multiplied by the destination alpha that the blend unit reads. The surface is drawn to the backbuffer with alpha forced to 1.0, so only the color channels are shown. Cells are separated by opaque dark grey. On hardware, every cell is the full background color 0xFFFF00 regardless of Ad: the blend unit reads a destination alpha of 1.0.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/DstAlphaAsDst_X_O1RGB5.png" alt="Test result for Surface_alpha::DstAlphaAsDst_X_O1RGB5" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/DstAlphaAsDst_X_O1RGB5.png" alt="No alpha test result for Surface_alpha::DstAlphaAsDst_X_O1RGB5" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="DstAlphaAsDst_X_ORGB8">
+    DstAlphaAsDst_X_ORGB8
+    <a href="#DstAlphaAsDst_X_ORGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders four 128x128 cells into a NV097_SET_SURFACE_FORMAT_COLOR_LE_X8R8G8B8_O8R8G8B8 surface. Each cell is first filled with blending disabled with RGB 0xFFFF00 and the background alpha (Ad) printed above it. An opaque white quad is then blended over each cell with blend equation ADD, sfactor ZERO and dfactor DST_ALPHA, so each cell&#39;s color is the background RGB multiplied by the destination alpha that the blend unit reads. The surface is drawn to the backbuffer with alpha forced to 1.0, so only the color channels are shown. Cells are separated by opaque dark grey. On hardware, every cell is the full background color 0xFFFF00 regardless of Ad: the blend unit reads a destination alpha of 1.0.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/DstAlphaAsDst_X_ORGB8.png" alt="Test result for Surface_alpha::DstAlphaAsDst_X_ORGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/DstAlphaAsDst_X_ORGB8.png" alt="No alpha test result for Surface_alpha::DstAlphaAsDst_X_ORGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="DstAlphaAsDst_X_Z1RGB5">
+    DstAlphaAsDst_X_Z1RGB5
+    <a href="#DstAlphaAsDst_X_Z1RGB5" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders four 128x128 cells into a NV097_SET_SURFACE_FORMAT_COLOR_LE_X1R5G5B5_Z1R5G5B5 surface. Each cell is first filled with blending disabled with RGB 0xFFFF00 and the background alpha (Ad) printed above it. An opaque white quad is then blended over each cell with blend equation ADD, sfactor ZERO and dfactor DST_ALPHA, so each cell&#39;s color is the background RGB multiplied by the destination alpha that the blend unit reads. The surface is drawn to the backbuffer with alpha forced to 1.0, so only the color channels are shown. Cells are separated by opaque dark grey. On hardware, every cell is the full background color 0xFFFF00 regardless of Ad: the blend unit reads a destination alpha of 1.0.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/DstAlphaAsDst_X_Z1RGB5.png" alt="Test result for Surface_alpha::DstAlphaAsDst_X_Z1RGB5" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/DstAlphaAsDst_X_Z1RGB5.png" alt="No alpha test result for Surface_alpha::DstAlphaAsDst_X_Z1RGB5" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="DstAlphaAsDst_X_ZRGB8">
+    DstAlphaAsDst_X_ZRGB8
+    <a href="#DstAlphaAsDst_X_ZRGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders four 128x128 cells into a NV097_SET_SURFACE_FORMAT_COLOR_LE_X8R8G8B8_Z8R8G8B8 surface. Each cell is first filled with blending disabled with RGB 0xFFFF00 and the background alpha (Ad) printed above it. An opaque white quad is then blended over each cell with blend equation ADD, sfactor ZERO and dfactor DST_ALPHA, so each cell&#39;s color is the background RGB multiplied by the destination alpha that the blend unit reads. The surface is drawn to the backbuffer with alpha forced to 1.0, so only the color channels are shown. Cells are separated by opaque dark grey. On hardware, every cell is the full background color 0xFFFF00 regardless of Ad: the blend unit reads a destination alpha of 1.0.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/DstAlphaAsDst_X_ZRGB8.png" alt="Test result for Surface_alpha::DstAlphaAsDst_X_ZRGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/DstAlphaAsDst_X_ZRGB8.png" alt="No alpha test result for Surface_alpha::DstAlphaAsDst_X_ZRGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="DstAlphaAsDst_XA_O1A7RGB8">
+    DstAlphaAsDst_XA_O1A7RGB8
+    <a href="#DstAlphaAsDst_XA_O1A7RGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders four 128x128 cells into a NV097_SET_SURFACE_FORMAT_COLOR_LE_X1A7R8G8B8_O1A7R8G8B8 surface. Each cell is first filled with blending disabled with RGB 0xFFFF00 and the background alpha (Ad) printed above it. An opaque white quad is then blended over each cell with blend equation ADD, sfactor ZERO and dfactor DST_ALPHA, so each cell&#39;s color is the background RGB multiplied by the destination alpha that the blend unit reads. The surface is drawn to the backbuffer with alpha forced to 1.0, so only the color channels are shown. Cells are separated by opaque dark grey. On hardware, the cells are 0x000000, 0x404000, 0x818100 and 0xFFFF00. For Ad 0x80 the factor is 0x81, one more than with A8R8G8B8.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/DstAlphaAsDst_XA_O1A7RGB8.png" alt="Test result for Surface_alpha::DstAlphaAsDst_XA_O1A7RGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/DstAlphaAsDst_XA_O1A7RGB8.png" alt="No alpha test result for Surface_alpha::DstAlphaAsDst_XA_O1A7RGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="DstAlphaAsDst_XA_Z1A7RGB8">
+    DstAlphaAsDst_XA_Z1A7RGB8
+    <a href="#DstAlphaAsDst_XA_Z1A7RGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders four 128x128 cells into a NV097_SET_SURFACE_FORMAT_COLOR_LE_X1A7R8G8B8_Z1A7R8G8B8 surface. Each cell is first filled with blending disabled with RGB 0xFFFF00 and the background alpha (Ad) printed above it. An opaque white quad is then blended over each cell with blend equation ADD, sfactor ZERO and dfactor DST_ALPHA, so each cell&#39;s color is the background RGB multiplied by the destination alpha that the blend unit reads. The surface is drawn to the backbuffer with alpha forced to 1.0, so only the color channels are shown. Cells are separated by opaque dark grey. On hardware, the cells are 0x000000, 0x404000, 0x818100 and 0xFFFF00. For Ad 0x80 the factor is 0x81, one more than with A8R8G8B8.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/DstAlphaAsDst_XA_Z1A7RGB8.png" alt="Test result for Surface_alpha::DstAlphaAsDst_XA_Z1A7RGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/DstAlphaAsDst_XA_Z1A7RGB8.png" alt="No alpha test result for Surface_alpha::DstAlphaAsDst_XA_Z1A7RGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="FormatSwitch">
+    FormatSwitch
+    <a href="#FormatSwitch" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders the same draw into three 128x128 surfaces: A8R8G8B8, then X8R8G8B8_Z8R8G8B8, then A8R8G8B8 again, with no compositing between them. Each surface is filled with blending disabled with alpha 0x80 and RGB 0x2040C0, then an inset quad with alpha 0x80 and RGB 0xFFFF00 is blended with blend equation ADD, SRC_ALPHA, DST_ALPHA. The three surfaces are drawn left to right in that order with alpha forced to 1.0. On hardware, the inset of both A8R8G8B8 surfaces is 0x90A060 and the inset of the X8R8G8B8_Z8R8G8B8 surface is 0xA0C0C0, the inset color at half weight plus the full background color.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/FormatSwitch.png" alt="Test result for Surface_alpha::FormatSwitch" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/FormatSwitch.png" alt="No alpha test result for Surface_alpha::FormatSwitch" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="LogicOp_ARGB8">
+    LogicOp_ARGB8
+    <a href="#LogicOp_ARGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>The CPU fills a 256x128 NV097_SET_SURFACE_FORMAT_COLOR_LE_A8R8G8B8 surface with the pixel word 0x5A203040. Blending is disabled. Each 64x64 cell is drawn red with alpha 0x80 and the logic op enabled, with the ops COPY, XOR, NOOP and SET from left to right. The top row is drawn with all four channels in the color write mask, the bottom row with only R, G and B. After the GPU is idle, the CPU reads the stored word at the center of each cell and prints it in hex at the bottom of the screen, alpha writes enabled on the left and disabled on the right. The left image shows the surface&#39;s color channels with alpha forced to 1.0. The right image samples the surface as a linear A8R8G8B8 texture and writes the texture&#39;s alpha to the color channels, so it is a greyscale map of the stored alpha bits. On hardware, the words are COPY 0x80FF0000, XOR 0xDADF3040, NOOP 0x5A203040 and SET 0xFFFFFFFF with alpha writes enabled, and COPY 0x5AFF0000, XOR 0x5ADF3040, NOOP 0x5A203040 and SET 0x5AFFFFFF with alpha writes disabled. The logic op applies to the alpha byte like the color bytes, and the alpha write mask keeps the CPU-written 0x5A. The alpha map&#39;s grey levels are the printed top bytes.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/LogicOp_ARGB8.png" alt="Test result for Surface_alpha::LogicOp_ARGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/LogicOp_ARGB8.png" alt="No alpha test result for Surface_alpha::LogicOp_ARGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="LogicOp_X_O1RGB5">
+    LogicOp_X_O1RGB5
+    <a href="#LogicOp_X_O1RGB5" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>The CPU fills a 256x128 NV097_SET_SURFACE_FORMAT_COLOR_LE_X1R5G5B5_O1R5G5B5 surface with the pixel word 0x10C8 (X bit clear). Blending is disabled. Each 64x64 cell is drawn red with alpha 0x80 and the logic op enabled, with the ops COPY, XOR, NOOP and SET from left to right. The top row is drawn with all four channels in the color write mask, the bottom row with only R, G and B. After the GPU is idle, the CPU reads the stored word at the center of each cell and prints it in hex at the bottom of the screen, alpha writes enabled on the left and disabled on the right. The left image shows the surface&#39;s color channels with alpha forced to 1.0. The right image samples the surface as a linear A1R5G5B5 texture and writes the texture&#39;s alpha to the color channels, so it is a greyscale map of the stored alpha bits. On hardware, both rows store COPY 0xFC00, XOR 0xECC8, NOOP 0x90C8 and SET 0xFFFF. The X bit is 1 in every cell, including NOOP and the cells drawn with alpha writes disabled, while the RGB bits follow the logic op. The alpha map is white.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/LogicOp_X_O1RGB5.png" alt="Test result for Surface_alpha::LogicOp_X_O1RGB5" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/LogicOp_X_O1RGB5.png" alt="No alpha test result for Surface_alpha::LogicOp_X_O1RGB5" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="LogicOp_X_ORGB8">
+    LogicOp_X_ORGB8
+    <a href="#LogicOp_X_ORGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>The CPU fills a 256x128 NV097_SET_SURFACE_FORMAT_COLOR_LE_X8R8G8B8_O8R8G8B8 surface with the pixel word 0x5A203040. Blending is disabled. Each 64x64 cell is drawn red with alpha 0x80 and the logic op enabled, with the ops COPY, XOR, NOOP and SET from left to right. The top row is drawn with all four channels in the color write mask, the bottom row with only R, G and B. After the GPU is idle, the CPU reads the stored word at the center of each cell and prints it in hex at the bottom of the screen, alpha writes enabled on the left and disabled on the right. The left image shows the surface&#39;s color channels with alpha forced to 1.0. The right image samples the surface as a linear A8R8G8B8 texture and writes the texture&#39;s alpha to the color channels, so it is a greyscale map of the stored alpha bits. On hardware, both rows store COPY 0xFFFF0000, XOR 0xFFDF3040, NOOP 0xFF203040 and SET 0xFFFFFFFF. The top byte is 0xFF in every cell, including NOOP and the cells drawn with alpha writes disabled, while the RGB bytes follow the logic op. The alpha map is white.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/LogicOp_X_ORGB8.png" alt="Test result for Surface_alpha::LogicOp_X_ORGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/LogicOp_X_ORGB8.png" alt="No alpha test result for Surface_alpha::LogicOp_X_ORGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="LogicOp_X_Z1RGB5">
+    LogicOp_X_Z1RGB5
+    <a href="#LogicOp_X_Z1RGB5" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>The CPU fills a 256x128 NV097_SET_SURFACE_FORMAT_COLOR_LE_X1R5G5B5_Z1R5G5B5 surface with the pixel word 0x90C8 (X bit set). Blending is disabled. Each 64x64 cell is drawn red with alpha 0x80 and the logic op enabled, with the ops COPY, XOR, NOOP and SET from left to right. The top row is drawn with all four channels in the color write mask, the bottom row with only R, G and B. After the GPU is idle, the CPU reads the stored word at the center of each cell and prints it in hex at the bottom of the screen, alpha writes enabled on the left and disabled on the right. The left image shows the surface&#39;s color channels with alpha forced to 1.0. The right image samples the surface as a linear A1R5G5B5 texture and writes the texture&#39;s alpha to the color channels, so it is a greyscale map of the stored alpha bits. On hardware, both rows store COPY 0x7C00, XOR 0x6CC8, NOOP 0x10C8 and SET 0x7FFF. The X bit is 0 in every cell, including NOOP and the cells drawn with alpha writes disabled, while the RGB bits follow the logic op. The alpha map is black.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/LogicOp_X_Z1RGB5.png" alt="Test result for Surface_alpha::LogicOp_X_Z1RGB5" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/LogicOp_X_Z1RGB5.png" alt="No alpha test result for Surface_alpha::LogicOp_X_Z1RGB5" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="LogicOp_X_ZRGB8">
+    LogicOp_X_ZRGB8
+    <a href="#LogicOp_X_ZRGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>The CPU fills a 256x128 NV097_SET_SURFACE_FORMAT_COLOR_LE_X8R8G8B8_Z8R8G8B8 surface with the pixel word 0x5A203040. Blending is disabled. Each 64x64 cell is drawn red with alpha 0x80 and the logic op enabled, with the ops COPY, XOR, NOOP and SET from left to right. The top row is drawn with all four channels in the color write mask, the bottom row with only R, G and B. After the GPU is idle, the CPU reads the stored word at the center of each cell and prints it in hex at the bottom of the screen, alpha writes enabled on the left and disabled on the right. The left image shows the surface&#39;s color channels with alpha forced to 1.0. The right image samples the surface as a linear A8R8G8B8 texture and writes the texture&#39;s alpha to the color channels, so it is a greyscale map of the stored alpha bits. On hardware, both rows store COPY 0x00FF0000, XOR 0x00DF3040, NOOP 0x00203040 and SET 0x00FFFFFF. The top byte is 0x00 in every cell, including NOOP and the cells drawn with alpha writes disabled, while the RGB bytes follow the logic op. The alpha map is black.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/LogicOp_X_ZRGB8.png" alt="Test result for Surface_alpha::LogicOp_X_ZRGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/LogicOp_X_ZRGB8.png" alt="No alpha test result for Surface_alpha::LogicOp_X_ZRGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="LogicOp_XA_O1A7RGB8">
+    LogicOp_XA_O1A7RGB8
+    <a href="#LogicOp_XA_O1A7RGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>The CPU fills a 256x128 NV097_SET_SURFACE_FORMAT_COLOR_LE_X1A7R8G8B8_O1A7R8G8B8 surface with the pixel word 0x5A203040 (X bit clear, A7 0x5A). Blending is disabled. Each 64x64 cell is drawn red with alpha 0x80 and the logic op enabled, with the ops COPY, XOR, NOOP and SET from left to right. The top row is drawn with all four channels in the color write mask, the bottom row with only R, G and B. After the GPU is idle, the CPU reads the stored word at the center of each cell and prints it in hex at the bottom of the screen, alpha writes enabled on the left and disabled on the right. The left image shows the surface&#39;s color channels with alpha forced to 1.0. The right image samples the surface as a linear A8R8G8B8 texture and writes the texture&#39;s alpha to the color channels, so it is a greyscale map of the stored alpha bits. On hardware, the words are COPY 0xC0FF0000, XOR 0x9ADF3040, NOOP 0xDA203040 and SET 0xFFFFFFFF with alpha writes enabled, and COPY 0xDAFF0000, XOR 0xDADF3040, NOOP 0xDA203040 and SET 0xDAFFFFFF with alpha writes disabled. The top bit is 1 in every cell, including NOOP and the cells drawn with alpha writes disabled. Where alpha is written, the low 7 bits are the logic op applied to the source alpha shifted right by one (0x40) and the stored 7 bits (0x5A). The alpha map&#39;s grey levels are the printed top bytes.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/LogicOp_XA_O1A7RGB8.png" alt="Test result for Surface_alpha::LogicOp_XA_O1A7RGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/LogicOp_XA_O1A7RGB8.png" alt="No alpha test result for Surface_alpha::LogicOp_XA_O1A7RGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="LogicOp_XA_Z1A7RGB8">
+    LogicOp_XA_Z1A7RGB8
+    <a href="#LogicOp_XA_Z1A7RGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>The CPU fills a 256x128 NV097_SET_SURFACE_FORMAT_COLOR_LE_X1A7R8G8B8_Z1A7R8G8B8 surface with the pixel word 0xDA203040 (X bit set, A7 0x5A). Blending is disabled. Each 64x64 cell is drawn red with alpha 0x80 and the logic op enabled, with the ops COPY, XOR, NOOP and SET from left to right. The top row is drawn with all four channels in the color write mask, the bottom row with only R, G and B. After the GPU is idle, the CPU reads the stored word at the center of each cell and prints it in hex at the bottom of the screen, alpha writes enabled on the left and disabled on the right. The left image shows the surface&#39;s color channels with alpha forced to 1.0. The right image samples the surface as a linear A8R8G8B8 texture and writes the texture&#39;s alpha to the color channels, so it is a greyscale map of the stored alpha bits. On hardware, the words are COPY 0x40FF0000, XOR 0x1ADF3040, NOOP 0x5A203040 and SET 0x7FFFFFFF with alpha writes enabled, and COPY 0x5AFF0000, XOR 0x5ADF3040, NOOP 0x5A203040 and SET 0x5AFFFFFF with alpha writes disabled. The top bit is 0 in every cell, including NOOP and the cells drawn with alpha writes disabled. Where alpha is written, the low 7 bits are the logic op applied to the source alpha shifted right by one (0x40) and the stored 7 bits (0x5A). The alpha map&#39;s grey levels are the printed top bytes.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/LogicOp_XA_Z1A7RGB8.png" alt="Test result for Surface_alpha::LogicOp_XA_Z1A7RGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/LogicOp_XA_Z1A7RGB8.png" alt="No alpha test result for Surface_alpha::LogicOp_XA_Z1A7RGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="PartialClear_ARGB8">
+    PartialClear_ARGB8
+    <a href="#PartialClear_ARGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>The CPU fills a 256x64 NV097_SET_SURFACE_FORMAT_COLOR_LE_A8R8G8B8 surface with the pixel word 0x5A203040. The color clear value is set to 0x80FF8040 and each 64x64 quarter is cleared with NV097_CLEAR_SURFACE using, from left to right, the channel masks R|G|B, R, A and R|G|B|A. After the GPU is idle, the CPU reads the stored word at the center of each quarter and prints it in hex. The left image shows the surface&#39;s color channels with alpha forced to 1.0, the right image is a greyscale map of the stored alpha byte. On hardware, the words are RGB 0x5AFF8040, R 0x5AFF3040, A 0x80203040 and RGBA 0x80FF8040. Each mask changes exactly the channels it names.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/PartialClear_ARGB8.png" alt="Test result for Surface_alpha::PartialClear_ARGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/PartialClear_ARGB8.png" alt="No alpha test result for Surface_alpha::PartialClear_ARGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="PartialClear_X_ORGB8">
+    PartialClear_X_ORGB8
+    <a href="#PartialClear_X_ORGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>The CPU fills a 256x64 NV097_SET_SURFACE_FORMAT_COLOR_LE_X8R8G8B8_O8R8G8B8 surface with the pixel word 0x5A203040. The color clear value is set to 0x40FF8040 and each 64x64 quarter is cleared with NV097_CLEAR_SURFACE using, from left to right, the channel masks R|G|B, R, A and R|G|B|A. After the GPU is idle, the CPU reads the stored word at the center of each quarter and prints it in hex. The left image shows the surface&#39;s color channels with alpha forced to 1.0, the right image is a greyscale map of the stored alpha byte. On hardware, the words are RGB 0x5AFF8040, R 0x5AFF3040, A 0xFF203040 and RGBA 0xFFFF8040. The masks that include A set the top byte to 0xFF regardless of the clear value. Without A the top byte keeps the CPU-written 0x5A.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/PartialClear_X_ORGB8.png" alt="Test result for Surface_alpha::PartialClear_X_ORGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/PartialClear_X_ORGB8.png" alt="No alpha test result for Surface_alpha::PartialClear_X_ORGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="PartialClear_X_ZRGB8">
+    PartialClear_X_ZRGB8
+    <a href="#PartialClear_X_ZRGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>The CPU fills a 256x64 NV097_SET_SURFACE_FORMAT_COLOR_LE_X8R8G8B8_Z8R8G8B8 surface with the pixel word 0x5A203040. The color clear value is set to 0x80FF8040 and each 64x64 quarter is cleared with NV097_CLEAR_SURFACE using, from left to right, the channel masks R|G|B, R, A and R|G|B|A. After the GPU is idle, the CPU reads the stored word at the center of each quarter and prints it in hex. The left image shows the surface&#39;s color channels with alpha forced to 1.0, the right image is a greyscale map of the stored alpha byte. On hardware, the words are RGB 0x5AFF8040, R 0x5AFF3040, A 0x00203040 and RGBA 0x00FF8040. The masks that include A set the top byte to 0x00 regardless of the clear value. Without A the top byte keeps the CPU-written 0x5A.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/PartialClear_X_ZRGB8.png" alt="Test result for Surface_alpha::PartialClear_X_ZRGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/PartialClear_X_ZRGB8.png" alt="No alpha test result for Surface_alpha::PartialClear_X_ZRGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="PartialClear_XA_O1A7RGB8">
+    PartialClear_XA_O1A7RGB8
+    <a href="#PartialClear_XA_O1A7RGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>The CPU fills a 256x64 NV097_SET_SURFACE_FORMAT_COLOR_LE_X1A7R8G8B8_O1A7R8G8B8 surface with the pixel word 0x5A203040. The color clear value is set to 0x40FF8040 and each 64x64 quarter is cleared with NV097_CLEAR_SURFACE using, from left to right, the channel masks R|G|B, R, A and R|G|B|A. After the GPU is idle, the CPU reads the stored word at the center of each quarter and prints it in hex. The left image shows the surface&#39;s color channels with alpha forced to 1.0, the right image is a greyscale map of the stored alpha byte. On hardware, the words are RGB 0x5AFF8040, R 0x5AFF3040, A 0xC0203040 and RGBA 0xC0FF8040. The X bit is set only by the masks that include A, which also store the A7 bits of the clear value. Without A the top byte keeps the CPU-written 0x5A.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/PartialClear_XA_O1A7RGB8.png" alt="Test result for Surface_alpha::PartialClear_XA_O1A7RGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/PartialClear_XA_O1A7RGB8.png" alt="No alpha test result for Surface_alpha::PartialClear_XA_O1A7RGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="PartialClear_XA_Z1A7RGB8">
+    PartialClear_XA_Z1A7RGB8
+    <a href="#PartialClear_XA_Z1A7RGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>The CPU fills a 256x64 NV097_SET_SURFACE_FORMAT_COLOR_LE_X1A7R8G8B8_Z1A7R8G8B8 surface with the pixel word 0xDA203040. The color clear value is set to 0xC0FF8040 and each 64x64 quarter is cleared with NV097_CLEAR_SURFACE using, from left to right, the channel masks R|G|B, R, A and R|G|B|A. After the GPU is idle, the CPU reads the stored word at the center of each quarter and prints it in hex. The left image shows the surface&#39;s color channels with alpha forced to 1.0, the right image is a greyscale map of the stored alpha byte. On hardware, the words are RGB 0xDAFF8040, R 0xDAFF3040, A 0x40203040 and RGBA 0x40FF8040. The X bit is cleared only by the masks that include A, which also store the A7 bits of the clear value. Without A the top byte keeps the CPU-written 0xDA.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/PartialClear_XA_Z1A7RGB8.png" alt="Test result for Surface_alpha::PartialClear_XA_Z1A7RGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/PartialClear_XA_Z1A7RGB8.png" alt="No alpha test result for Surface_alpha::PartialClear_XA_Z1A7RGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Reinterpret">
+    Reinterpret
+    <a href="#Reinterpret" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>For each of X8R8G8B8_Z8R8G8B8 (left) and X8R8G8B8_O8R8G8B8 (right), a 128x128 surface with that format is filled with blending disabled with alpha 0x80 and RGB 0x2040C0. The same memory, untouched by the CPU, is then bound as an A8R8G8B8 surface and an inset opaque white quad is blended with blend equation ADD, DST_ALPHA, ZERO. Each surface is drawn with alpha forced to 1.0. On hardware, the X8R8G8B8_Z8R8G8B8 inset is black and the X8R8G8B8_O8R8G8B8 inset is white. The border keeps the background color 0x2040C0.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/Reinterpret.png" alt="Test result for Surface_alpha::Reinterpret" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/Reinterpret.png" alt="No alpha test result for Surface_alpha::Reinterpret" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="SatAsDst_ARGB8">
+    SatAsDst_ARGB8
+    <a href="#SatAsDst_ARGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders a grid of cells into a NV097_SET_SURFACE_FORMAT_COLOR_LE_A8R8G8B8 surface. Each row is filled with blending disabled with RGB 0xFFFF00 and the background alpha (Ad) printed to its left. A white quad with the source alpha (As) printed above each column is then blended over each cell with blend equation ADD, sfactor ZERO and dfactor SRC_ALPHA_SATURATE, so each cell&#39;s color is the background color (RGB 0xFFFF00) multiplied by the SRC_ALPHA_SATURATE factor computed from As and the destination alpha that the blend unit reads. The surface is drawn to the backbuffer with alpha forced to 1.0, so only the color channels are shown. Cells are separated by opaque dark grey. On hardware, the Ad 0x00 row is 0x000000, 0x404000, 0x808000 and 0xFFFF00; the Ad 0x80 row is 0x000000, 0x404000, 0x7F7F00 and 0x7F7F00; the Ad 0xFF row is black.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/SatAsDst_ARGB8.png" alt="Test result for Surface_alpha::SatAsDst_ARGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/SatAsDst_ARGB8.png" alt="No alpha test result for Surface_alpha::SatAsDst_ARGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="SatAsDst_R5G6B5">
+    SatAsDst_R5G6B5
+    <a href="#SatAsDst_R5G6B5" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders a grid of cells into a NV097_SET_SURFACE_FORMAT_COLOR_LE_R5G6B5 surface. Each row is filled with blending disabled with RGB 0xFFFF00 and the background alpha (Ad) printed to its left. A white quad with the source alpha (As) printed above each column is then blended over each cell with blend equation ADD, sfactor ZERO and dfactor SRC_ALPHA_SATURATE, so each cell&#39;s color is the background color (RGB 0xFFFF00) multiplied by the SRC_ALPHA_SATURATE factor computed from As and the destination alpha that the blend unit reads. The surface is drawn to the backbuffer with alpha forced to 1.0, so only the color channels are shown. Cells are separated by opaque dark grey. On hardware, every cell is black for every As and Ad.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/SatAsDst_R5G6B5.png" alt="Test result for Surface_alpha::SatAsDst_R5G6B5" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/SatAsDst_R5G6B5.png" alt="No alpha test result for Surface_alpha::SatAsDst_R5G6B5" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="SatAsDst_X_O1RGB5">
+    SatAsDst_X_O1RGB5
+    <a href="#SatAsDst_X_O1RGB5" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders a grid of cells into a NV097_SET_SURFACE_FORMAT_COLOR_LE_X1R5G5B5_O1R5G5B5 surface. Each row is filled with blending disabled with RGB 0xFFFF00 and the background alpha (Ad) printed to its left. A white quad with the source alpha (As) printed above each column is then blended over each cell with blend equation ADD, sfactor ZERO and dfactor SRC_ALPHA_SATURATE, so each cell&#39;s color is the background color (RGB 0xFFFF00) multiplied by the SRC_ALPHA_SATURATE factor computed from As and the destination alpha that the blend unit reads. The surface is drawn to the backbuffer with alpha forced to 1.0, so only the color channels are shown. Cells are separated by opaque dark grey. On hardware, every cell is black for every As and Ad.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/SatAsDst_X_O1RGB5.png" alt="Test result for Surface_alpha::SatAsDst_X_O1RGB5" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/SatAsDst_X_O1RGB5.png" alt="No alpha test result for Surface_alpha::SatAsDst_X_O1RGB5" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="SatAsDst_X_ORGB8">
+    SatAsDst_X_ORGB8
+    <a href="#SatAsDst_X_ORGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders a grid of cells into a NV097_SET_SURFACE_FORMAT_COLOR_LE_X8R8G8B8_O8R8G8B8 surface. Each row is filled with blending disabled with RGB 0xFFFF00 and the background alpha (Ad) printed to its left. A white quad with the source alpha (As) printed above each column is then blended over each cell with blend equation ADD, sfactor ZERO and dfactor SRC_ALPHA_SATURATE, so each cell&#39;s color is the background color (RGB 0xFFFF00) multiplied by the SRC_ALPHA_SATURATE factor computed from As and the destination alpha that the blend unit reads. The surface is drawn to the backbuffer with alpha forced to 1.0, so only the color channels are shown. Cells are separated by opaque dark grey. On hardware, every cell is black for every As and Ad.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/SatAsDst_X_ORGB8.png" alt="Test result for Surface_alpha::SatAsDst_X_ORGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/SatAsDst_X_ORGB8.png" alt="No alpha test result for Surface_alpha::SatAsDst_X_ORGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="SatAsDst_X_Z1RGB5">
+    SatAsDst_X_Z1RGB5
+    <a href="#SatAsDst_X_Z1RGB5" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders a grid of cells into a NV097_SET_SURFACE_FORMAT_COLOR_LE_X1R5G5B5_Z1R5G5B5 surface. Each row is filled with blending disabled with RGB 0xFFFF00 and the background alpha (Ad) printed to its left. A white quad with the source alpha (As) printed above each column is then blended over each cell with blend equation ADD, sfactor ZERO and dfactor SRC_ALPHA_SATURATE, so each cell&#39;s color is the background color (RGB 0xFFFF00) multiplied by the SRC_ALPHA_SATURATE factor computed from As and the destination alpha that the blend unit reads. The surface is drawn to the backbuffer with alpha forced to 1.0, so only the color channels are shown. Cells are separated by opaque dark grey. On hardware, every cell is black for every As and Ad.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/SatAsDst_X_Z1RGB5.png" alt="Test result for Surface_alpha::SatAsDst_X_Z1RGB5" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/SatAsDst_X_Z1RGB5.png" alt="No alpha test result for Surface_alpha::SatAsDst_X_Z1RGB5" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="SatAsDst_X_ZRGB8">
+    SatAsDst_X_ZRGB8
+    <a href="#SatAsDst_X_ZRGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders a grid of cells into a NV097_SET_SURFACE_FORMAT_COLOR_LE_X8R8G8B8_Z8R8G8B8 surface. Each row is filled with blending disabled with RGB 0xFFFF00 and the background alpha (Ad) printed to its left. A white quad with the source alpha (As) printed above each column is then blended over each cell with blend equation ADD, sfactor ZERO and dfactor SRC_ALPHA_SATURATE, so each cell&#39;s color is the background color (RGB 0xFFFF00) multiplied by the SRC_ALPHA_SATURATE factor computed from As and the destination alpha that the blend unit reads. The surface is drawn to the backbuffer with alpha forced to 1.0, so only the color channels are shown. Cells are separated by opaque dark grey. On hardware, every cell is black for every As and Ad.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/SatAsDst_X_ZRGB8.png" alt="Test result for Surface_alpha::SatAsDst_X_ZRGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/SatAsDst_X_ZRGB8.png" alt="No alpha test result for Surface_alpha::SatAsDst_X_ZRGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="SatAsDst_XA_O1A7RGB8">
+    SatAsDst_XA_O1A7RGB8
+    <a href="#SatAsDst_XA_O1A7RGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders a grid of cells into a NV097_SET_SURFACE_FORMAT_COLOR_LE_X1A7R8G8B8_O1A7R8G8B8 surface. Each row is filled with blending disabled with RGB 0xFFFF00 and the background alpha (Ad) printed to its left. A white quad with the source alpha (As) printed above each column is then blended over each cell with blend equation ADD, sfactor ZERO and dfactor SRC_ALPHA_SATURATE, so each cell&#39;s color is the background color (RGB 0xFFFF00) multiplied by the SRC_ALPHA_SATURATE factor computed from As and the destination alpha that the blend unit reads. The surface is drawn to the backbuffer with alpha forced to 1.0, so only the color channels are shown. Cells are separated by opaque dark grey. On hardware, the Ad 0x00 row is 0x000000, 0x404000, 0x808000 and 0xFFFF00; the Ad 0x80 row is 0x000000, 0x404000, 0x7E7E00 and 0x7E7E00; the Ad 0xFF row is black.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/SatAsDst_XA_O1A7RGB8.png" alt="Test result for Surface_alpha::SatAsDst_XA_O1A7RGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/SatAsDst_XA_O1A7RGB8.png" alt="No alpha test result for Surface_alpha::SatAsDst_XA_O1A7RGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="SatAsDst_XA_Z1A7RGB8">
+    SatAsDst_XA_Z1A7RGB8
+    <a href="#SatAsDst_XA_Z1A7RGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders a grid of cells into a NV097_SET_SURFACE_FORMAT_COLOR_LE_X1A7R8G8B8_Z1A7R8G8B8 surface. Each row is filled with blending disabled with RGB 0xFFFF00 and the background alpha (Ad) printed to its left. A white quad with the source alpha (As) printed above each column is then blended over each cell with blend equation ADD, sfactor ZERO and dfactor SRC_ALPHA_SATURATE, so each cell&#39;s color is the background color (RGB 0xFFFF00) multiplied by the SRC_ALPHA_SATURATE factor computed from As and the destination alpha that the blend unit reads. The surface is drawn to the backbuffer with alpha forced to 1.0, so only the color channels are shown. Cells are separated by opaque dark grey. On hardware, the Ad 0x00 row is 0x000000, 0x404000, 0x808000 and 0xFFFF00; the Ad 0x80 row is 0x000000, 0x404000, 0x7E7E00 and 0x7E7E00; the Ad 0xFF row is black.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/SatAsDst_XA_Z1A7RGB8.png" alt="Test result for Surface_alpha::SatAsDst_XA_Z1A7RGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/SatAsDst_XA_Z1A7RGB8.png" alt="No alpha test result for Surface_alpha::SatAsDst_XA_Z1A7RGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="SatAsSrc_ARGB8">
+    SatAsSrc_ARGB8
+    <a href="#SatAsSrc_ARGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders a grid of cells into a NV097_SET_SURFACE_FORMAT_COLOR_LE_A8R8G8B8 surface. Each row is filled with blending disabled with RGB 0xFFFF00 and the background alpha (Ad) printed to its left. A white quad with the source alpha (As) printed above each column is then blended over each cell with blend equation ADD, sfactor SRC_ALPHA_SATURATE and dfactor ZERO, so each cell&#39;s color is the source color (white) multiplied by the SRC_ALPHA_SATURATE factor computed from As and the destination alpha that the blend unit reads. The surface is drawn to the backbuffer with alpha forced to 1.0, so only the color channels are shown. Cells are separated by opaque dark grey. On hardware, the Ad 0x00 row is 0x000000, 0x404040, 0x808080 and 0xFFFFFF; the Ad 0x80 row is 0x000000, 0x404040, 0x7F7F7F and 0x7F7F7F; the Ad 0xFF row is black.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/SatAsSrc_ARGB8.png" alt="Test result for Surface_alpha::SatAsSrc_ARGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/SatAsSrc_ARGB8.png" alt="No alpha test result for Surface_alpha::SatAsSrc_ARGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="SatAsSrc_R5G6B5">
+    SatAsSrc_R5G6B5
+    <a href="#SatAsSrc_R5G6B5" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders a grid of cells into a NV097_SET_SURFACE_FORMAT_COLOR_LE_R5G6B5 surface. Each row is filled with blending disabled with RGB 0xFFFF00 and the background alpha (Ad) printed to its left. A white quad with the source alpha (As) printed above each column is then blended over each cell with blend equation ADD, sfactor SRC_ALPHA_SATURATE and dfactor ZERO, so each cell&#39;s color is the source color (white) multiplied by the SRC_ALPHA_SATURATE factor computed from As and the destination alpha that the blend unit reads. The surface is drawn to the backbuffer with alpha forced to 1.0, so only the color channels are shown. Cells are separated by opaque dark grey. On hardware, every cell is black for every As and Ad.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/SatAsSrc_R5G6B5.png" alt="Test result for Surface_alpha::SatAsSrc_R5G6B5" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/SatAsSrc_R5G6B5.png" alt="No alpha test result for Surface_alpha::SatAsSrc_R5G6B5" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="SatAsSrc_X_O1RGB5">
+    SatAsSrc_X_O1RGB5
+    <a href="#SatAsSrc_X_O1RGB5" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders a grid of cells into a NV097_SET_SURFACE_FORMAT_COLOR_LE_X1R5G5B5_O1R5G5B5 surface. Each row is filled with blending disabled with RGB 0xFFFF00 and the background alpha (Ad) printed to its left. A white quad with the source alpha (As) printed above each column is then blended over each cell with blend equation ADD, sfactor SRC_ALPHA_SATURATE and dfactor ZERO, so each cell&#39;s color is the source color (white) multiplied by the SRC_ALPHA_SATURATE factor computed from As and the destination alpha that the blend unit reads. The surface is drawn to the backbuffer with alpha forced to 1.0, so only the color channels are shown. Cells are separated by opaque dark grey. On hardware, every cell is black for every As and Ad.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/SatAsSrc_X_O1RGB5.png" alt="Test result for Surface_alpha::SatAsSrc_X_O1RGB5" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/SatAsSrc_X_O1RGB5.png" alt="No alpha test result for Surface_alpha::SatAsSrc_X_O1RGB5" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="SatAsSrc_X_ORGB8">
+    SatAsSrc_X_ORGB8
+    <a href="#SatAsSrc_X_ORGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders a grid of cells into a NV097_SET_SURFACE_FORMAT_COLOR_LE_X8R8G8B8_O8R8G8B8 surface. Each row is filled with blending disabled with RGB 0xFFFF00 and the background alpha (Ad) printed to its left. A white quad with the source alpha (As) printed above each column is then blended over each cell with blend equation ADD, sfactor SRC_ALPHA_SATURATE and dfactor ZERO, so each cell&#39;s color is the source color (white) multiplied by the SRC_ALPHA_SATURATE factor computed from As and the destination alpha that the blend unit reads. The surface is drawn to the backbuffer with alpha forced to 1.0, so only the color channels are shown. Cells are separated by opaque dark grey. On hardware, every cell is black for every As and Ad.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/SatAsSrc_X_ORGB8.png" alt="Test result for Surface_alpha::SatAsSrc_X_ORGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/SatAsSrc_X_ORGB8.png" alt="No alpha test result for Surface_alpha::SatAsSrc_X_ORGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="SatAsSrc_X_Z1RGB5">
+    SatAsSrc_X_Z1RGB5
+    <a href="#SatAsSrc_X_Z1RGB5" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders a grid of cells into a NV097_SET_SURFACE_FORMAT_COLOR_LE_X1R5G5B5_Z1R5G5B5 surface. Each row is filled with blending disabled with RGB 0xFFFF00 and the background alpha (Ad) printed to its left. A white quad with the source alpha (As) printed above each column is then blended over each cell with blend equation ADD, sfactor SRC_ALPHA_SATURATE and dfactor ZERO, so each cell&#39;s color is the source color (white) multiplied by the SRC_ALPHA_SATURATE factor computed from As and the destination alpha that the blend unit reads. The surface is drawn to the backbuffer with alpha forced to 1.0, so only the color channels are shown. Cells are separated by opaque dark grey. On hardware, every cell is black for every As and Ad.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/SatAsSrc_X_Z1RGB5.png" alt="Test result for Surface_alpha::SatAsSrc_X_Z1RGB5" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/SatAsSrc_X_Z1RGB5.png" alt="No alpha test result for Surface_alpha::SatAsSrc_X_Z1RGB5" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="SatAsSrc_X_ZRGB8">
+    SatAsSrc_X_ZRGB8
+    <a href="#SatAsSrc_X_ZRGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders a grid of cells into a NV097_SET_SURFACE_FORMAT_COLOR_LE_X8R8G8B8_Z8R8G8B8 surface. Each row is filled with blending disabled with RGB 0xFFFF00 and the background alpha (Ad) printed to its left. A white quad with the source alpha (As) printed above each column is then blended over each cell with blend equation ADD, sfactor SRC_ALPHA_SATURATE and dfactor ZERO, so each cell&#39;s color is the source color (white) multiplied by the SRC_ALPHA_SATURATE factor computed from As and the destination alpha that the blend unit reads. The surface is drawn to the backbuffer with alpha forced to 1.0, so only the color channels are shown. Cells are separated by opaque dark grey. On hardware, every cell is black for every As and Ad.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/SatAsSrc_X_ZRGB8.png" alt="Test result for Surface_alpha::SatAsSrc_X_ZRGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/SatAsSrc_X_ZRGB8.png" alt="No alpha test result for Surface_alpha::SatAsSrc_X_ZRGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="SatAsSrc_XA_O1A7RGB8">
+    SatAsSrc_XA_O1A7RGB8
+    <a href="#SatAsSrc_XA_O1A7RGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders a grid of cells into a NV097_SET_SURFACE_FORMAT_COLOR_LE_X1A7R8G8B8_O1A7R8G8B8 surface. Each row is filled with blending disabled with RGB 0xFFFF00 and the background alpha (Ad) printed to its left. A white quad with the source alpha (As) printed above each column is then blended over each cell with blend equation ADD, sfactor SRC_ALPHA_SATURATE and dfactor ZERO, so each cell&#39;s color is the source color (white) multiplied by the SRC_ALPHA_SATURATE factor computed from As and the destination alpha that the blend unit reads. The surface is drawn to the backbuffer with alpha forced to 1.0, so only the color channels are shown. Cells are separated by opaque dark grey. On hardware, the Ad 0x00 row is 0x000000, 0x404040, 0x808080 and 0xFFFFFF; the Ad 0x80 row is 0x000000, 0x404040, 0x7E7E7E and 0x7E7E7E; the Ad 0xFF row is black.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/SatAsSrc_XA_O1A7RGB8.png" alt="Test result for Surface_alpha::SatAsSrc_XA_O1A7RGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/SatAsSrc_XA_O1A7RGB8.png" alt="No alpha test result for Surface_alpha::SatAsSrc_XA_O1A7RGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="SatAsSrc_XA_Z1A7RGB8">
+    SatAsSrc_XA_Z1A7RGB8
+    <a href="#SatAsSrc_XA_Z1A7RGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders a grid of cells into a NV097_SET_SURFACE_FORMAT_COLOR_LE_X1A7R8G8B8_Z1A7R8G8B8 surface. Each row is filled with blending disabled with RGB 0xFFFF00 and the background alpha (Ad) printed to its left. A white quad with the source alpha (As) printed above each column is then blended over each cell with blend equation ADD, sfactor SRC_ALPHA_SATURATE and dfactor ZERO, so each cell&#39;s color is the source color (white) multiplied by the SRC_ALPHA_SATURATE factor computed from As and the destination alpha that the blend unit reads. The surface is drawn to the backbuffer with alpha forced to 1.0, so only the color channels are shown. Cells are separated by opaque dark grey. On hardware, the Ad 0x00 row is 0x000000, 0x404040, 0x808080 and 0xFFFFFF; the Ad 0x80 row is 0x000000, 0x404040, 0x7E7E7E and 0x7E7E7E; the Ad 0xFF row is black.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/SatAsSrc_XA_Z1A7RGB8.png" alt="Test result for Surface_alpha::SatAsSrc_XA_Z1A7RGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/SatAsSrc_XA_Z1A7RGB8.png" alt="No alpha test result for Surface_alpha::SatAsSrc_XA_Z1A7RGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Stored_ARGB8">
+    Stored_ARGB8
+    <a href="#Stored_ARGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>The CPU fills a 160x160 NV097_SET_SURFACE_FORMAT_COLOR_LE_A8R8G8B8 surface with the pixel word 0x5A203040. Four 80x80 regions are then processed: top left is drawn red with alpha 0x80 and blending disabled; top right is drawn green with alpha 0x80 and blend equation ADD, SRC_ALPHA, ONE_MINUS_SRC_ALPHA; bottom left is drawn blue with alpha 0x80, blending disabled and the alpha write mask disabled; bottom right is not drawn. After the GPU is idle, the CPU reads the stored word at the center of each region and prints it in hex at the bottom of the screen. The left image shows the surface&#39;s color channels with alpha forced to 1.0. The right image samples the surface as a linear A8R8G8B8 texture and writes the texture&#39;s alpha to the color channels, so it is a greyscale map of the stored alpha bits. On hardware, the words are TL 0x80FF0000, TR 0x6D109820, BL 0x5A0000FF and BR 0x5A203040. With alpha writes disabled the alpha byte keeps the CPU-written 0x5A. The alpha map&#39;s grey levels are the printed top bytes.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/Stored_ARGB8.png" alt="Test result for Surface_alpha::Stored_ARGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/Stored_ARGB8.png" alt="No alpha test result for Surface_alpha::Stored_ARGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Stored_X_O1RGB5">
+    Stored_X_O1RGB5
+    <a href="#Stored_X_O1RGB5" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>The CPU fills a 160x160 NV097_SET_SURFACE_FORMAT_COLOR_LE_X1R5G5B5_O1R5G5B5 surface with the pixel word 0x10C8 (X bit clear). Four 80x80 regions are then processed: top left is drawn red with alpha 0x80 and blending disabled; top right is drawn green with alpha 0x80 and blend equation ADD, SRC_ALPHA, ONE_MINUS_SRC_ALPHA; bottom left is drawn blue with alpha 0x80, blending disabled and the alpha write mask disabled; bottom right is not drawn. After the GPU is idle, the CPU reads the stored word at the center of each region and prints it in hex at the bottom of the screen. The left image shows the surface&#39;s color channels with alpha forced to 1.0. The right image samples the surface as a linear A1R5G5B5 texture and writes the texture&#39;s alpha to the color channels, so it is a greyscale map of the stored alpha bits. On hardware, the words are TL 0xFC00, TR 0x8A44, BL 0x801F and BR 0x10C8. The X bit is 1 in every drawn region, including the one drawn with alpha writes disabled, and the undrawn region keeps the CPU-written word. The alpha map is white except for the undrawn region, which is black.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/Stored_X_O1RGB5.png" alt="Test result for Surface_alpha::Stored_X_O1RGB5" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/Stored_X_O1RGB5.png" alt="No alpha test result for Surface_alpha::Stored_X_O1RGB5" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Stored_X_ORGB8">
+    Stored_X_ORGB8
+    <a href="#Stored_X_ORGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>The CPU fills a 160x160 NV097_SET_SURFACE_FORMAT_COLOR_LE_X8R8G8B8_O8R8G8B8 surface with the pixel word 0x5A203040. Four 80x80 regions are then processed: top left is drawn red with alpha 0x80 and blending disabled; top right is drawn green with alpha 0x80 and blend equation ADD, SRC_ALPHA, ONE_MINUS_SRC_ALPHA; bottom left is drawn blue with alpha 0x80, blending disabled and the alpha write mask disabled; bottom right is not drawn. After the GPU is idle, the CPU reads the stored word at the center of each region and prints it in hex at the bottom of the screen. The left image shows the surface&#39;s color channels with alpha forced to 1.0. The right image samples the surface as a linear A8R8G8B8 texture and writes the texture&#39;s alpha to the color channels, so it is a greyscale map of the stored alpha bits. On hardware, the words are TL 0xFFFF0000, TR 0xFF109820, BL 0xFF0000FF and BR 0x5A203040. The top byte is 0xFF in every drawn region, including the one drawn with alpha writes disabled, and the undrawn region keeps the CPU-written word. The alpha map is white except for the undrawn region, which is grey 0x5A.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/Stored_X_ORGB8.png" alt="Test result for Surface_alpha::Stored_X_ORGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/Stored_X_ORGB8.png" alt="No alpha test result for Surface_alpha::Stored_X_ORGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Stored_X_Z1RGB5">
+    Stored_X_Z1RGB5
+    <a href="#Stored_X_Z1RGB5" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>The CPU fills a 160x160 NV097_SET_SURFACE_FORMAT_COLOR_LE_X1R5G5B5_Z1R5G5B5 surface with the pixel word 0x90C8 (X bit set). Four 80x80 regions are then processed: top left is drawn red with alpha 0x80 and blending disabled; top right is drawn green with alpha 0x80 and blend equation ADD, SRC_ALPHA, ONE_MINUS_SRC_ALPHA; bottom left is drawn blue with alpha 0x80, blending disabled and the alpha write mask disabled; bottom right is not drawn. After the GPU is idle, the CPU reads the stored word at the center of each region and prints it in hex at the bottom of the screen. The left image shows the surface&#39;s color channels with alpha forced to 1.0. The right image samples the surface as a linear A1R5G5B5 texture and writes the texture&#39;s alpha to the color channels, so it is a greyscale map of the stored alpha bits. On hardware, the words are TL 0x7C00, TR 0x0A44, BL 0x001F and BR 0x90C8. The X bit is 0 in every drawn region, including the one drawn with alpha writes disabled, and the undrawn region keeps the CPU-written word. The alpha map is black except for the undrawn region, which is white.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/Stored_X_Z1RGB5.png" alt="Test result for Surface_alpha::Stored_X_Z1RGB5" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/Stored_X_Z1RGB5.png" alt="No alpha test result for Surface_alpha::Stored_X_Z1RGB5" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Stored_X_ZRGB8">
+    Stored_X_ZRGB8
+    <a href="#Stored_X_ZRGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>The CPU fills a 160x160 NV097_SET_SURFACE_FORMAT_COLOR_LE_X8R8G8B8_Z8R8G8B8 surface with the pixel word 0x5A203040. Four 80x80 regions are then processed: top left is drawn red with alpha 0x80 and blending disabled; top right is drawn green with alpha 0x80 and blend equation ADD, SRC_ALPHA, ONE_MINUS_SRC_ALPHA; bottom left is drawn blue with alpha 0x80, blending disabled and the alpha write mask disabled; bottom right is not drawn. After the GPU is idle, the CPU reads the stored word at the center of each region and prints it in hex at the bottom of the screen. The left image shows the surface&#39;s color channels with alpha forced to 1.0. The right image samples the surface as a linear A8R8G8B8 texture and writes the texture&#39;s alpha to the color channels, so it is a greyscale map of the stored alpha bits. On hardware, the words are TL 0x00FF0000, TR 0x00109820, BL 0x000000FF and BR 0x5A203040. The top byte is 0x00 in every drawn region, including the one drawn with alpha writes disabled, and the undrawn region keeps the CPU-written word. The alpha map is black except for the undrawn region, which is grey 0x5A. </p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/Stored_X_ZRGB8.png" alt="Test result for Surface_alpha::Stored_X_ZRGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/Stored_X_ZRGB8.png" alt="No alpha test result for Surface_alpha::Stored_X_ZRGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Stored_XA_O1A7RGB8">
+    Stored_XA_O1A7RGB8
+    <a href="#Stored_XA_O1A7RGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>The CPU fills a 160x160 NV097_SET_SURFACE_FORMAT_COLOR_LE_X1A7R8G8B8_O1A7R8G8B8 surface with the pixel word 0x5A203040 (X bit clear, A7 0x5A). Four 80x80 regions are then processed: top left is drawn red with alpha 0x80 and blending disabled; top right is drawn green with alpha 0x80 and blend equation ADD, SRC_ALPHA, ONE_MINUS_SRC_ALPHA; bottom left is drawn blue with alpha 0x80, blending disabled and the alpha write mask disabled; bottom right is not drawn. After the GPU is idle, the CPU reads the stored word at the center of each region and prints it in hex at the bottom of the screen. The left image shows the surface&#39;s color channels with alpha forced to 1.0. The right image samples the surface as a linear A8R8G8B8 texture and writes the texture&#39;s alpha to the color channels, so it is a greyscale map of the stored alpha bits. On hardware, the words are TL 0xC0FF0000, TR 0xCD109820, BL 0xDA0000FF and BR 0x5A203040. In every drawn region the top bit is 1. Where alpha is written, the low 7 bits hold the 8-bit alpha shifted right by one (0x80 is stored as 0x40). With alpha writes disabled the low 7 bits keep the CPU-written 0x5A while the top bit is still set. The undrawn region keeps the CPU-written word. The alpha map&#39;s grey levels are the printed top bytes.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/Stored_XA_O1A7RGB8.png" alt="Test result for Surface_alpha::Stored_XA_O1A7RGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/Stored_XA_O1A7RGB8.png" alt="No alpha test result for Surface_alpha::Stored_XA_O1A7RGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Stored_XA_Z1A7RGB8">
+    Stored_XA_Z1A7RGB8
+    <a href="#Stored_XA_Z1A7RGB8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>The CPU fills a 160x160 NV097_SET_SURFACE_FORMAT_COLOR_LE_X1A7R8G8B8_Z1A7R8G8B8 surface with the pixel word 0xDA203040 (X bit set, A7 0x5A). Four 80x80 regions are then processed: top left is drawn red with alpha 0x80 and blending disabled; top right is drawn green with alpha 0x80 and blend equation ADD, SRC_ALPHA, ONE_MINUS_SRC_ALPHA; bottom left is drawn blue with alpha 0x80, blending disabled and the alpha write mask disabled; bottom right is not drawn. After the GPU is idle, the CPU reads the stored word at the center of each region and prints it in hex at the bottom of the screen. The left image shows the surface&#39;s color channels with alpha forced to 1.0. The right image samples the surface as a linear A8R8G8B8 texture and writes the texture&#39;s alpha to the color channels, so it is a greyscale map of the stored alpha bits. On hardware, the words are TL 0x40FF0000, TR 0x4D109820, BL 0x5A0000FF and BR 0xDA203040. In every drawn region the top bit is 0. Where alpha is written, the low 7 bits hold the 8-bit alpha shifted right by one (0x80 is stored as 0x40). With alpha writes disabled the low 7 bits keep the CPU-written 0x5A while the top bit is still cleared. The undrawn region keeps the CPU-written word. The alpha map&#39;s grey levels are the printed top bytes.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Surface_alpha/Stored_XA_Z1A7RGB8.png" alt="Test result for Surface_alpha::Stored_XA_Z1A7RGB8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Surface_alpha/Stored_XA_Z1A7RGB8.png" alt="No alpha test result for Surface_alpha::Stored_XA_Z1A7RGB8" class="inline-image">
+        </div>
+    </div>
+    </div>
+</div>
+
+    <script src="../../script.js"></script>
+</body>
+</html>

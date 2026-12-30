@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <title>Texture_filter</title>
+    <link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+
+    <div class="sidenav">
+    <a href="../../index.html"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f7/Home_%2885249%29_-_The_Noun_Project.svg" width="32" alt="Navigate to the top level" /></a>
+    </div>
+
+    <div class="page-content"><h1>Texture_filter</h1>
+<div class="label-value-grid">
+    <div class="label">Description</div>
+    <div class="value">
+        <div class="test-description-line">The Filter_ tests check which value the texture filter interpolates for each texture format. Each one magnifies pairs of adjacent texels of one texture format with bilinear (tent) filtering and draws the ramp between the two texel centers next to the same ramp sampled from an A8R8G8B8 reference texture. The reference holds the 8-bit channel values that each texel decodes to when point sampled. The comparison shows whether the filter interpolates the decoded per-channel values or the raw fields stored in the texel.</div>
+    
+        <div class="test-description-line">The FilterTie_ tests sample texel pairs at constant texture coordinates on and next to the boundary between the two texels, where the filter weights both texels equally. They show how the filtered value is rounded when it falls exactly halfway between two representable values. The _Signed variants mark every channel of the texture as signed.</div>
+    
+        <div class="test-description-line">The Convolution2DKernel tests map the texel footprint and weights of the 2D convolution filter kernels.</div>
+    </div>
+    
+    <div class="label">Suite class def</div>
+    <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/texture_filter_tests.h#L27">src/tests/texture_filter_tests.h</a></div>
+</div>
+
+<h2 id="Convolution2DKernel">
+    Convolution2DKernel
+    <a href="#Convolution2DKernel" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Tests the footprint and weights of MIN_CONVOLUTION_2D_LOD0 / MAG_CONVOLUTION_2D_LOD0 at sample points other than a texel corner. A 16x16 swizzled A8B8G8R8 texture is black except for a single white texel at (8, 8). Each 20x20 pixel quad samples one constant texture coordinate, offset from the center of that texel by (dx, dy) texels with dx and dy in {-1.5, -1, -0.5, -0.25, 0, 0.25, 0.5, 1, 1.5} (columns: dx, rows: dy, increasing to the right and downwards). The labels above the columns and left of the rows give the offsets in quarter texels. The left grid uses K_QUINCUNX, the right grid K_GAUSSIAN_3. The final combiner outputs texture RGB. On hardware every quad is a flat grey and neither kernel&#39;s footprint moves with the fractional part of the coordinate. Each sample is centered on the texel that contains the sample point: offsets -0.5 through 0.25 select texel 8 and 0.5 through 1 select texel 9, so a coordinate exactly on a texel edge selects the texel to its right or below. With (x, y) the position of the white texel relative to the selected texel (+x right, +y down), the quads read: K_QUINCUNX: 128 at (0, 0); 32 at (-1, 0), (1, 0), (-1, 1), and (1, 1); 0 everywhere else, including (0, 1) and the whole row y = -1. K_GAUSSIAN_3: 64 at (0, 0); 32 at (-1, 0), (1, 0), (0, -1), and (0, 1); 16 at the four diagonal neighbors; 0 outside that 3x3 block.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Convolution2DKernel.png" alt="Test result for Texture_filter::Convolution2DKernel" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_filter/Convolution2DKernel.png" alt="No alpha test result for Texture_filter::Convolution2DKernel" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Convolution2DKernel_X8Y9">
+    Convolution2DKernel_X8Y9
+    <a href="#Convolution2DKernel_X8Y9" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>As Convolution2DKernel, with the white texel at (8, 9). The offsets are measured from the center of that texel. On hardware both grids read exactly as in Convolution2DKernel.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Convolution2DKernel_X8Y9.png" alt="Test result for Texture_filter::Convolution2DKernel_X8Y9" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_filter/Convolution2DKernel_X8Y9.png" alt="No alpha test result for Texture_filter::Convolution2DKernel_X8Y9" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Convolution2DKernel_X9Y8">
+    Convolution2DKernel_X9Y8
+    <a href="#Convolution2DKernel_X9Y8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>As Convolution2DKernel, with the white texel at (9, 8). The offsets are measured from the center of that texel. On hardware both grids read exactly as in Convolution2DKernel.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Convolution2DKernel_X9Y8.png" alt="Test result for Texture_filter::Convolution2DKernel_X9Y8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_filter/Convolution2DKernel_X9Y8.png" alt="No alpha test result for Texture_filter::Convolution2DKernel_X9Y8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Convolution2DKernel_X9Y9">
+    Convolution2DKernel_X9Y9
+    <a href="#Convolution2DKernel_X9Y9" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>As Convolution2DKernel, with the white texel at (9, 9). The offsets are measured from the center of that texel. On hardware both grids read exactly as in Convolution2DKernel. </p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Convolution2DKernel_X9Y9.png" alt="Test result for Texture_filter::Convolution2DKernel_X9Y9" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_filter/Convolution2DKernel_X9Y9.png" alt="No alpha test result for Texture_filter::Convolution2DKernel_X9Y9" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Filter_A1R5G5B5">
+    Filter_A1R5G5B5
+    <a href="#Filter_A1R5G5B5" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>SZ_A1R5G5B5 (0x02). Pairs: 0000|FFFF (all fields minimum to maximum), 7FFF|8000 (A 0 to 1 while R, G, and B go 31 to 0), 001F|801F (only A changes, 0 to 1, with B 31), 3DEF|4210 (R, G, and B 15 to 16), 0000|0421 (R, G, and B 0 to 1), C631|C631. On hardware the Fmt bars match the Ref bars on every row. The 1-bit alpha ramps smoothly from 00 to FF across the 0000|FFFF, 7FFF|8000, and 001F|801F rows, and the 3DEF|4210 row ramps smoothly from 7B to 84 in R, G, and B.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_A1R5G5B5.png" alt="Test result for Texture_filter::Filter_A1R5G5B5" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_filter/Filter_A1R5G5B5.png" alt="No alpha test result for Texture_filter::Filter_A1R5G5B5" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Filter_A1R5G5B5_L">
+    Filter_A1R5G5B5_L
+    <a href="#Filter_A1R5G5B5_L" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>As Filter_A1R5G5B5, using LU_IMAGE_A1R5G5B5 (0x10). On hardware the Fmt bars match the Ref bars on every row.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_A1R5G5B5_L.png" alt="Test result for Texture_filter::Filter_A1R5G5B5_L" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_filter/Filter_A1R5G5B5_L.png" alt="No alpha test result for Texture_filter::Filter_A1R5G5B5_L" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Filter_A4R4G4B4">
+    Filter_A4R4G4B4
+    <a href="#Filter_A4R4G4B4" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>SZ_A4R4G4B4 (0x04). Pairs: 0000|FFFF, 7777|8888, 0000|1111, F0F0|0F0F, 5A3C|5A3C. On hardware the Fmt bars match the Ref bars on every row.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_A4R4G4B4.png" alt="Test result for Texture_filter::Filter_A4R4G4B4" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_filter/Filter_A4R4G4B4.png" alt="No alpha test result for Texture_filter::Filter_A4R4G4B4" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Filter_A4R4G4B4_L">
+    Filter_A4R4G4B4_L
+    <a href="#Filter_A4R4G4B4_L" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>As Filter_A4R4G4B4, using LU_IMAGE_A4R4G4B4 (0x1D). On hardware the Fmt bars match the Ref bars on every row.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_A4R4G4B4_L.png" alt="Test result for Texture_filter::Filter_A4R4G4B4_L" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_filter/Filter_A4R4G4B4_L.png" alt="No alpha test result for Texture_filter::Filter_A4R4G4B4_L" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Filter_A8">
+    Filter_A8
+    <a href="#Filter_A8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>SZ_A8 (0x19). Pairs as in Filter_Y8. The reference holds 0xFF in R, G, and B and the texel in A. On hardware the Fmt bars match the Ref bars on every row.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_A8.png" alt="Test result for Texture_filter::Filter_A8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_filter/Filter_A8.png" alt="No alpha test result for Texture_filter::Filter_A8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Filter_A8_L">
+    Filter_A8_L
+    <a href="#Filter_A8_L" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>As Filter_A8, using LU_IMAGE_A8 (0x1F). On hardware the Fmt bars match the Ref bars on every row.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_A8_L.png" alt="Test result for Texture_filter::Filter_A8_L" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_filter/Filter_A8_L.png" alt="No alpha test result for Texture_filter::Filter_A8_L" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Filter_A8B8G8R8">
+    Filter_A8B8G8R8
+    <a href="#Filter_A8B8G8R8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>SZ_A8B8G8R8 (0x3A). Pairs: 00000000|FFFFFFFF, 00FF00FF|01000100, FF00FF00|00FF00FF, 10305070|70503010, 5A3C96C3|5A3C96C3. The reference holds each texel&#39;s bytes reordered to A8R8G8B8. On hardware the Fmt bars match the Ref bars on every row.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_A8B8G8R8.png" alt="Test result for Texture_filter::Filter_A8B8G8R8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_filter/Filter_A8B8G8R8.png" alt="No alpha test result for Texture_filter::Filter_A8B8G8R8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Filter_A8Y8">
+    Filter_A8Y8
+    <a href="#Filter_A8Y8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>SZ_A8Y8 (0x1A). Pairs as in Filter_G8B8. The reference places the low byte in R, G, and B and the high byte in A. On hardware the Fmt bars match the Ref bars on every row.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_A8Y8.png" alt="Test result for Texture_filter::Filter_A8Y8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_filter/Filter_A8Y8.png" alt="No alpha test result for Texture_filter::Filter_A8Y8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Filter_AY8">
+    Filter_AY8
+    <a href="#Filter_AY8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>SZ_AY8 (0x01). Pairs as in Filter_Y8. The reference holds the texel in R, G, B, and A. On hardware the Fmt bars match the Ref bars on every row.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_AY8.png" alt="Test result for Texture_filter::Filter_AY8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_filter/Filter_AY8.png" alt="No alpha test result for Texture_filter::Filter_AY8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Filter_AY8_L">
+    Filter_AY8_L
+    <a href="#Filter_AY8_L" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>As Filter_AY8, using LU_IMAGE_AY8 (0x1B). On hardware the Fmt bars match the Ref bars on every row.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_AY8_L.png" alt="Test result for Texture_filter::Filter_AY8_L" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_filter/Filter_AY8_L.png" alt="No alpha test result for Texture_filter::Filter_AY8_L" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Filter_B8G8R8A8">
+    Filter_B8G8R8A8
+    <a href="#Filter_B8G8R8A8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>SZ_B8G8R8A8 (0x3B). Pairs as in Filter_A8B8G8R8. The reference holds each texel&#39;s bytes reordered to A8R8G8B8. On hardware the Fmt bars match the Ref bars on every row.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_B8G8R8A8.png" alt="Test result for Texture_filter::Filter_B8G8R8A8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_filter/Filter_B8G8R8A8.png" alt="No alpha test result for Texture_filter::Filter_B8G8R8A8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Filter_G8B8">
+    Filter_G8B8
+    <a href="#Filter_G8B8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>SZ_G8B8 (0x28). Pairs of 16-bit texels: 00FF|0100, 0100|00FF, 80FF|8100, 0000|FFFF, FF00|00FF, 0000|0100, 7FFF|8000, 5A3C|5A3C. The reference places the low byte in R and B and the high byte in G and A. On hardware the Fmt bars match the Ref bars on every row.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_G8B8.png" alt="Test result for Texture_filter::Filter_G8B8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_filter/Filter_G8B8.png" alt="No alpha test result for Texture_filter::Filter_G8B8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Filter_G8B8_L">
+    Filter_G8B8_L
+    <a href="#Filter_G8B8_L" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>As Filter_G8B8, using LU_IMAGE_G8B8 (0x17). On hardware the Fmt bars match the Ref bars on every row.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_G8B8_L.png" alt="Test result for Texture_filter::Filter_G8B8_L" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_filter/Filter_G8B8_L.png" alt="No alpha test result for Texture_filter::Filter_G8B8_L" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Filter_R5G6B5">
+    Filter_R5G6B5
+    <a href="#Filter_R5G6B5" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>SZ_R5G6B5 (0x05). Pairs: 0000|FFFF (all fields minimum to maximum), 7BEF|8410 (R and B 15 to 16, G 31 to 32), 0000|0821 (all fields 0 to 1), F800|07FF (R maximum to 0 while G and B go 0 to maximum), 8C51|8C51. On hardware the Fmt bars match the Ref bars on every row. The 7BEF|8410 row ramps smoothly from 7B to 84 in R and B and from 7D to 82 in G, and the 0000|0821 row ramps smoothly from 00 to 08 in R and B and from 00 to 04 in G.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_R5G6B5.png" alt="Test result for Texture_filter::Filter_R5G6B5" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_filter/Filter_R5G6B5.png" alt="No alpha test result for Texture_filter::Filter_R5G6B5" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Filter_R5G6B5_L">
+    Filter_R5G6B5_L
+    <a href="#Filter_R5G6B5_L" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>As Filter_R5G6B5, using LU_IMAGE_R5G6B5 (0x11). On hardware the Fmt bars match the Ref bars on every row.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_R5G6B5_L.png" alt="Test result for Texture_filter::Filter_R5G6B5_L" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_filter/Filter_R5G6B5_L.png" alt="No alpha test result for Texture_filter::Filter_R5G6B5_L" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Filter_R6G5B5">
+    Filter_R6G5B5
+    <a href="#Filter_R6G5B5" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>SZ_R6G5B5 (0x27), with R in bits 10-15, G in bits 5-9, and B in bits 0-4. Pairs: 0000|FFFF, 7DEF|8210 (R 31 to 32, G and B 15 to 16), 0000|0421 (all fields 0 to 1), FC00|03FF, 8C51|8C51. The reference alpha is 0xFF. On hardware the Fmt bars match the Ref bars on every row.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_R6G5B5.png" alt="Test result for Texture_filter::Filter_R6G5B5" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_filter/Filter_R6G5B5.png" alt="No alpha test result for Texture_filter::Filter_R6G5B5" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Filter_R8B8">
+    Filter_R8B8
+    <a href="#Filter_R8B8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>SZ_R8B8 (0x29). Pairs as in Filter_G8B8. The reference places the high byte in R and A and the low byte in G and B. On hardware the Fmt bars match the Ref bars on every row.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_R8B8.png" alt="Test result for Texture_filter::Filter_R8B8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_filter/Filter_R8B8.png" alt="No alpha test result for Texture_filter::Filter_R8B8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Filter_R8G8B8A8">
+    Filter_R8G8B8A8
+    <a href="#Filter_R8G8B8A8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>SZ_R8G8B8A8 (0x3C). Pairs as in Filter_A8B8G8R8. The reference holds each texel&#39;s bytes reordered to A8R8G8B8. On hardware the Fmt bars match the Ref bars on every row.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_R8G8B8A8.png" alt="Test result for Texture_filter::Filter_R8G8B8A8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_filter/Filter_R8G8B8A8.png" alt="No alpha test result for Texture_filter::Filter_R8G8B8A8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Filter_X1R5G5B5">
+    Filter_X1R5G5B5
+    <a href="#Filter_X1R5G5B5" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>SZ_X1R5G5B5 (0x03). Pairs as in Filter_A1R5G5B5. The reference alpha is 0xFF for every texel. On hardware the Fmt bars match the Ref bars on every row.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_X1R5G5B5.png" alt="Test result for Texture_filter::Filter_X1R5G5B5" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_filter/Filter_X1R5G5B5.png" alt="No alpha test result for Texture_filter::Filter_X1R5G5B5" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Filter_X1R5G5B5_L">
+    Filter_X1R5G5B5_L
+    <a href="#Filter_X1R5G5B5_L" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>As Filter_X1R5G5B5, using LU_IMAGE_X1R5G5B5 (0x1C). On hardware the Fmt bars match the Ref bars on every row.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_X1R5G5B5_L.png" alt="Test result for Texture_filter::Filter_X1R5G5B5_L" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_filter/Filter_X1R5G5B5_L.png" alt="No alpha test result for Texture_filter::Filter_X1R5G5B5_L" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Filter_X8R8G8B8">
+    Filter_X8R8G8B8
+    <a href="#Filter_X8R8G8B8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>SZ_X8R8G8B8 (0x07). Pairs as in Filter_A8B8G8R8. The reference holds each texel with its top byte set to 0xFF. On hardware the Fmt bars match the Ref bars on every row.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_X8R8G8B8.png" alt="Test result for Texture_filter::Filter_X8R8G8B8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_filter/Filter_X8R8G8B8.png" alt="No alpha test result for Texture_filter::Filter_X8R8G8B8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Filter_Y16">
+    Filter_Y16
+    <a href="#Filter_Y16" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>SZ_Y16 (0x32). Pairs as in Filter_G8B8. The reference holds 0xFF in R and A, the high byte in G, and the low byte in B. On hardware the Fmt bars do not match the Ref bars: the 16-bit texel is filtered as a whole and its bytes are then shown in G (high byte) and B (low byte), with R and A 0xFF. The rows behave as the G and B channels of Filter_YB16YA16: 00FF|0100, 0100|00FF, 80FF|8100, and 7FFF|8000 step at the middle of the bar with no ramp; 0000|FFFF ramps G while B is 00 then FF; FF00|00FF ramps G while B ramps, wraps at the middle, and ramps again; 0000|0100 ramps B from 07 to FB while G stays 00. The 5A3C|5A3C row matches the Ref bars.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_Y16.png" alt="Test result for Texture_filter::Filter_Y16" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_filter/Filter_Y16.png" alt="No alpha test result for Texture_filter::Filter_Y16" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Filter_Y16_L">
+    Filter_Y16_L
+    <a href="#Filter_Y16_L" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>As Filter_Y16, using LU_IMAGE_Y16 (0x35). On hardware the result is identical to Filter_Y16.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_Y16_L.png" alt="Test result for Texture_filter::Filter_Y16_L" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_filter/Filter_Y16_L.png" alt="No alpha test result for Texture_filter::Filter_Y16_L" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Filter_Y8">
+    Filter_Y8
+    <a href="#Filter_Y8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>SZ_Y8 (0x00). Pairs: 00|FF, 7F|80, 00|01, 40|C0, 5A|5A. The reference holds the texel in R, G, and B and 0xFF in A. On hardware the Fmt bars match the Ref bars on every row.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_Y8.png" alt="Test result for Texture_filter::Filter_Y8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_filter/Filter_Y8.png" alt="No alpha test result for Texture_filter::Filter_Y8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Filter_Y8_L">
+    Filter_Y8_L
+    <a href="#Filter_Y8_L" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>As Filter_Y8, using LU_IMAGE_Y8 (0x13). On hardware the Fmt bars match the Ref bars on every row.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_Y8_L.png" alt="Test result for Texture_filter::Filter_Y8_L" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_filter/Filter_Y8_L.png" alt="No alpha test result for Texture_filter::Filter_Y8_L" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Filter_YB16YA16">
+    Filter_YB16YA16
+    <a href="#Filter_YB16YA16" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>SZ_YB_16_YA_16 (0x33). Every texel word holds the same 16-bit value in YA (bits 0-15) and YB (bits 16-31). Pairs of 16-bit values: 00FF|0100, 0100|00FF, 80FF|8100, 0000|FFFF, FF00|00FF, 0000|0100, 7FFF|8000, 5A3C|5A3C; the row labels print the full 32-bit words. The reference holds the identical texel words, so it reads the same memory contents as SZ_A8R8G8B8. On hardware the Fmt bars do not match the Ref bars: each 16-bit value is filtered as a whole and its bytes are then shown in the channels. The Ref bars ramp each byte independently. In the Fmt bars: 00FF|0100, 0100|00FF, 80FF|8100, and 7FFF|8000 show no ramp in any channel: B and R hold the left value&#39;s low byte and G and A its high byte up to the middle of the bar, then all four step to the right value&#39;s bytes. 0000|FFFF: G and A ramp from 00 to FF as in the Ref bars, while B and R are 00 on the left half and FF on the right half. FF00|00FF: G and A ramp from F8 to 05 as in the Ref bars, while B and R ramp from about 0E to C4 over the left half, wrap to about 01 at the middle, and ramp to about F5. 0000|0100: B and R ramp from 07 to FB across the bar while G and A stay 00. In the Ref bars B and R stay 00 and G and A step from 00 to 01 at the middle. The 5A3C|5A3C row matches the Ref bars.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_YB16YA16.png" alt="Test result for Texture_filter::Filter_YB16YA16" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_filter/Filter_YB16YA16.png" alt="No alpha test result for Texture_filter::Filter_YB16YA16" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Filter_YB16YA16_L">
+    Filter_YB16YA16_L
+    <a href="#Filter_YB16YA16_L" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>As Filter_YB16YA16, using LU_IMAGE_YB16YA16 (0x36) and an LU_IMAGE_A8R8G8B8 reference. On hardware the result is identical to Filter_YB16YA16.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/Filter_YB16YA16_L.png" alt="Test result for Texture_filter::Filter_YB16YA16_L" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_filter/Filter_YB16YA16_L.png" alt="No alpha test result for Texture_filter::Filter_YB16YA16_L" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="FilterTie_A8R8G8B8">
+    FilterTie_A8R8G8B8
+    <a href="#FilterTie_A8R8G8B8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>SZ_A8R8G8B8 (0x06). Every texel&#39;s alpha is FF. Pairs, as R G B: 00|01 7F|80 FE|FF; 01|00 80|7F FF|FE; 01|02 80|81 3F|40; 02|01 81|80 40|3F; 7F|80 FE|FF 00|01; 80|7F FF|FE 01|00. On hardware every patch is a single flat color and the two groups are identical. At k = -2 and -1 every channel reads the left texel and at k = +1 and +2 the right texel. At k = 0 every channel reads the larger of its two values regardless of which texel holds it: 00|01 and 01|00 both read 01, 7F|80 and 80|7F both read 80, and FE|FF and FF|FE both read FF, so an exact halfway blend rounds up.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/FilterTie_A8R8G8B8.png" alt="Test result for Texture_filter::FilterTie_A8R8G8B8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_filter/FilterTie_A8R8G8B8.png" alt="No alpha test result for Texture_filter::FilterTie_A8R8G8B8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="FilterTie_A8R8G8B8_L">
+    FilterTie_A8R8G8B8_L
+    <a href="#FilterTie_A8R8G8B8_L" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>As FilterTie_A8R8G8B8, using LU_IMAGE_A8R8G8B8 (0x12). On hardware the result is identical to FilterTie_A8R8G8B8.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/FilterTie_A8R8G8B8_L.png" alt="Test result for Texture_filter::FilterTie_A8R8G8B8_L" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_filter/FilterTie_A8R8G8B8_L.png" alt="No alpha test result for Texture_filter::FilterTie_A8R8G8B8_L" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="FilterTie_A8R8G8B8_Signed">
+    FilterTie_A8R8G8B8_Signed
+    <a href="#FilterTie_A8R8G8B8_Signed" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>SZ_A8R8G8B8 (0x06) with the A, R, G, and B channels marked signed. Every texel&#39;s alpha is FF. Pairs, as R G B (two&#39;s complement bytes): 80|81 FE|FF FF|00; 81|80 FF|FE 00|FF; 00|01 7F|80 01|02; 01|00 80|7F 02|01; C0|C1 81|82 3F|40; C1|C0 82|81 40|3F. Combiner stage 0 computes (t + 1) / 2 from the texture RGB t as t * 0.5 + 0.5, using SIGNED_IDENTITY for t and ZERO with HALFBIAS_NEGATE for both 0.5 constants, and writes R0. The final combiner outputs R0 with output alpha forced to 1. On hardware every patch is a single flat color and the two groups are identical. Each channel is filtered as a signed byte s and shown as (s + 1) / 2, so 80, 81, FE, FF, 00, 01, 7F show as 00, 01, 7E, 7F, 80, 81, FF. At k = 0 every channel reads the larger signed value regardless of which texel holds it: 80|81 reads 81 (shown 01), FE|FF reads FF (7F), FF|00 reads 00 (80), C0|C1 reads C1 (41), 81|82 reads 82 (02), and 3F|40 reads 40 (C0), with the same results for the reversed pairs. The 7F|80 channel (+127 to -128) ramps through zero: for k = -2 to +2 it reads 01, 00, 00, FF, FE (shown 81, 80, 80, 7F, 7E), so the exact blend of -0.5 at k = 0 reads 00; 80|7F reads the same values in reverse order. An exact halfway blend of signed values rounds toward positive.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/FilterTie_A8R8G8B8_Signed.png" alt="Test result for Texture_filter::FilterTie_A8R8G8B8_Signed" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_filter/FilterTie_A8R8G8B8_Signed.png" alt="No alpha test result for Texture_filter::FilterTie_A8R8G8B8_Signed" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="FilterTie_Y16">
+    FilterTie_Y16
+    <a href="#FilterTie_Y16" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>SZ_Y16 (0x32). Pairs of 16-bit texels as in FilterTie_YB16YA16. On hardware R is FF and G and B show the high and low bytes of the filtered 16-bit value, which reads the same as in FilterTie_YB16YA16 for every patch: the left value at k = -2 and -1, the right value at k = +1 and +2, and the larger value at k = 0.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/FilterTie_Y16.png" alt="Test result for Texture_filter::FilterTie_Y16" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_filter/FilterTie_Y16.png" alt="No alpha test result for Texture_filter::FilterTie_Y16" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="FilterTie_Y16_L">
+    FilterTie_Y16_L
+    <a href="#FilterTie_Y16_L" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>As FilterTie_Y16, using LU_IMAGE_Y16 (0x35). On hardware the result is identical to FilterTie_Y16.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/FilterTie_Y16_L.png" alt="Test result for Texture_filter::FilterTie_Y16_L" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_filter/FilterTie_Y16_L.png" alt="No alpha test result for Texture_filter::FilterTie_Y16_L" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="FilterTie_YB16YA16">
+    FilterTie_YB16YA16
+    <a href="#FilterTie_YB16YA16" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>SZ_YB_16_YA_16 (0x33). Every texel word holds the same 16-bit value in YA (bits 0-15) and YB (bits 16-31). Pairs of 16-bit values: 0000|0001, 0001|0002, 00FF|0100, 7FFF|8000, FFFE|FFFF, 0001|0000, 0100|00FF, 8000|7FFF; the row labels print the full 32-bit words. On hardware every patch is a single flat color and the two groups are identical. B and R show the low byte and G the high byte of one 16-bit value. At k = -2 and -1 every patch reads the left value and at k = +1 and +2 the right value. At k = 0 every patch reads the larger 16-bit value regardless of which texel holds it: 0000|0001 and 0001|0000 both read 0001, 00FF|0100 and 0100|00FF both read 0100, 7FFF|8000 and 8000|7FFF both read 8000, 0001|0002 reads 0002, and FFFE|FFFF reads FFFF, so an exact halfway blend of the 16-bit values rounds up.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/FilterTie_YB16YA16.png" alt="Test result for Texture_filter::FilterTie_YB16YA16" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_filter/FilterTie_YB16YA16.png" alt="No alpha test result for Texture_filter::FilterTie_YB16YA16" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="FilterTie_YB16YA16_L">
+    FilterTie_YB16YA16_L
+    <a href="#FilterTie_YB16YA16_L" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>As FilterTie_YB16YA16, using LU_IMAGE_YB16YA16 (0x36). On hardware the result is identical to FilterTie_YB16YA16.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/FilterTie_YB16YA16_L.png" alt="Test result for Texture_filter::FilterTie_YB16YA16_L" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_filter/FilterTie_YB16YA16_L.png" alt="No alpha test result for Texture_filter::FilterTie_YB16YA16_L" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="FilterTie_YB16YA16_Signed">
+    FilterTie_YB16YA16_Signed
+    <a href="#FilterTie_YB16YA16_Signed" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>SZ_YB_16_YA_16 (0x33) with the A, R, G, and B channels marked signed. Every texel word holds the same 16-bit value in YA and YB. Pairs of 16-bit values: 0000|0001, 8000|8001, FFFE|FFFF, FFFF|0000, 7FFF|8000, 0001|0000, 8001|8000, 0000|FFFF. The combiners are set up as in FilterTie_A8R8G8B8_Signed. On hardware every patch is a single flat color and the two groups are identical. B and R show the low byte and G the high byte of the filtered 16-bit value, each through the (s + 1) / 2 readout of FilterTie_A8R8G8B8_Signed. Each 16-bit value is filtered as a whole, as a signed number: at k = 0 every pair reads the larger signed value regardless of which texel holds it: 0000|0001 reads 0001, 8000|8001 reads 8001, FFFE|FFFF reads FFFF, and FFFF|0000 and 0000|FFFF read 0000 (FFFF at k = -2 and -1, 0000 at k = +1 and +2 for FFFF|0000). The 7FFF|8000 pair (+32767 to -32768) reads 01FF, 00FF, 0000, FF00, FE00 for k = -2 to +2: the exact blends of -0.5 at k = 0 and -256.5 at k = +1 read 0000 and FF00, so an exact halfway blend of signed 16-bit values rounds toward positive.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_filter/FilterTie_YB16YA16_Signed.png" alt="Test result for Texture_filter::FilterTie_YB16YA16_Signed" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_filter/FilterTie_YB16YA16_Signed.png" alt="No alpha test result for Texture_filter::FilterTie_YB16YA16_Signed" class="inline-image">
+        </div>
+    </div>
+    </div>
+</div>
+
+    <script src="../../script.js"></script>
+</body>
+</html>

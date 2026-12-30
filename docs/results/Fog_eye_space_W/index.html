@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <title>Fog_eye_space_W</title>
+    <link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+
+    <div class="sidenav">
+    <a href="../../index.html"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f7/Home_%2885249%29_-_The_Noun_Project.svg" width="32" alt="Navigate to the top level" /></a>
+    </div>
+
+    <div class="page-content"><h1>Fog_eye_space_W</h1>
+<div class="label-value-grid">
+    <div class="label">Description</div>
+    <div class="value">
+        <div class="test-description-line">Tests fixed function fog generation when the eye-space position has a w component other than 1.0.</div>
+    
+        <div class="test-description-line">A model view matrix whose w column is not (0, 0, 0, 1) (e.g., a planar projected shadow matrix folded into the world transform) or a vertex position with w != 1 produces a homogeneous eye-space position. The screen position is unaffected since the composite matrix and perspective divide cancel the scale, but the fog distance may or may not be computed from the dehomogenized position.</div>
+    
+        <div class="test-description-line">Reproduces</div>
+    
+        <div class="test-description-line">https://github.com/xemu-project/xemu/issues/3135</div>
+    
+        <div class="test-description-line"> (Hunter: The Reckoning - Redeemer shadows rendered in the fog color).</div>
+    
+        <div class="test-description-line">Each test draws a series of horizontal strips. Every strip covers the same screen area at the same eye-space depths (3.0 at the left edge to 40.0 at the right) and the composite matrix is never altered, so only the eye-space position used for fog generation differs between strips. The first strip is the w = 1 reference. Strips blend from a dark diffuse color toward a yellow fog color.</div>
+    
+        <div class="test-description-line">Observations from HW:</div>
+    
+        <div class="test-description-line"></div>
+    
+        <div class="test-description-line">The eye-space position is divided by its w component before fog generation in planar, absolute planar, and radial modes. Uniformly scaling the model view matrix or the vertex position (including by a negative value) has no effect on fog, while altering only the eye-space w changes the fog distance to (eye.xyz / eye.w).</div>
+    
+        <div class="test-description-line"></div>
+    
+        <div class="test-description-line">Eye-space w of +0 and -0 behave identically. For planar and absolute planar generation the result matches a very large negative distance (no fog in linear and exp modes, full fog in exp2). For radial generation the result matches a distance of 0 (no fog in every mode).</div>
+    
+        <div class="test-description-line"></div>
+    
+        <div class="test-description-line">An eye-space position of (0, 0, 0, 0) produces no fog in every mode.</div>
+    
+        <div class="test-description-line"></div>
+    
+        <div class="test-description-line">Absolute planar generation does not discard the sign of a tiny negative w (-1e-6 matches planar, not radial).</div>
+    
+        <div class="test-description-line"></div>
+    
+        <div class="test-description-line">With a constant eye position (0, 0, z, w), absolute planar generation matches planar for every sign combination of z and w, including tiny and fractional w. The distance is the signed z / w, with no absolute value applied to z, w, or the quotient.</div>
+    
+        <div class="test-description-line"></div>
+    
+        <div class="test-description-line">The *_ABS fog modes take the absolute value of the planar distance before the fog factor is computed, regardless of the fog generation mode. With fog plane (0, 0, 1, plane_w) the distance is z / w + plane_w, so the absolute value is taken after the plane's w is added: |z / w + plane_w|.</div>
+    
+        <div class="test-description-line"></div>
+    
+        <div class="test-description-line">An eye position of (0, 0, 0, 0) produces a distance of 0 even when the fog plane's w is nonzero.</div>
+    
+        <div class="test-description-line"></div>
+    
+        <div class="test-description-line">With w = +0 or -0 and z != 0, the linear, linear_abs and exp fog modes produce no fog, while exp_abs, exp2 and exp2_abs produce full fog.</div>
+    
+        <div class="test-description-line"></div>
+    
+        <div class="test-description-line">With FOG_X and SPEC_ALPHA generation the *_ABS fog modes take the absolute value of the fog coordinate or specular alpha. Specular alpha is used unclamped, so both generation modes produce the same fog for the same value.</div>
+    
+        <div class="test-description-line"></div>
+    
+        <div class="test-description-line">When the planar distance changes sign across a primitive, absolute planar generation still matches planar. The *_ABS fog modes take the absolute value of the distance interpolated at each pixel, not at each vertex.</div>
+    
+        <div class="test-description-line"></div>
+    
+        <div class="test-description-line">The exp and exp2 fog factors are computed at each pixel from the interpolated distance, so a quad whose distance ranges from 0 to 30 follows the exp or exp2 curve across its width rather than a linear ramp between its edges.</div>
+    
+        <div class="test-description-line"></div>
+    
+        <div class="test-description-line"></div>
+    
+        <div class="test-description-line">The eye-space position is divided by its w component before fog generation in planar, absolute planar, and radial modes. Uniformly scaling the model view matrix or the vertex position (including by a negative value) has no effect on fog, while altering only the eye-space w changes the fog distance to (eye.xyz / eye.w).</div>
+    
+        <div class="test-description-line">Eye-space w of +0 and -0 behave identically. For planar and absolute planar generation the result matches a very large negative distance (no fog in linear and exp modes, full fog in exp2). For radial generation the result matches a distance of 0 (no fog in every mode).</div>
+    
+        <div class="test-description-line">An eye-space position of (0, 0, 0, 0) produces no fog in every mode.</div>
+    
+        <div class="test-description-line">Absolute planar generation does not discard the sign of a tiny negative w (-1e-6 matches planar, not radial).</div>
+    
+        <div class="test-description-line">With a constant eye position (0, 0, z, w), absolute planar generation matches planar for every sign combination of z and w, including tiny and fractional w. The distance is the signed z / w, with no absolute value applied to z, w, or the quotient.</div>
+    
+        <div class="test-description-line">The *_ABS fog modes take the absolute value of the planar distance before the fog factor is computed, regardless of the fog generation mode. With fog plane (0, 0, 1, plane_w) the distance is z / w + plane_w, so the absolute value is taken after the plane's w is added: |z / w + plane_w|.</div>
+    
+        <div class="test-description-line">An eye position of (0, 0, 0, 0) produces a distance of 0 even when the fog plane's w is nonzero.</div>
+    
+        <div class="test-description-line">With w = +0 or -0 and z != 0, the linear, linear_abs and exp fog modes produce no fog, while exp_abs, exp2 and exp2_abs produce full fog.</div>
+    
+        <div class="test-description-line">With FOG_X and SPEC_ALPHA generation the *_ABS fog modes take the absolute value of the fog coordinate or specular alpha. Specular alpha is used unclamped, so both generation modes produce the same fog for the same value.</div>
+    
+        <div class="test-description-line">When the planar distance changes sign across a primitive, absolute planar generation still matches planar. The *_ABS fog modes take the absolute value of the distance interpolated at each pixel, not at each vertex.</div>
+    
+        <div class="test-description-line">The exp and exp2 fog factors are computed at each pixel from the interpolated distance, so a quad whose distance ranges from 0 to 30 follows the exp or exp2 curve across its width rather than a linear ramp between its edges.</div>
+    </div>
+    
+    <div class="label">Suite class def</div>
+    <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/fog_eye_space_w_tests.h#L51">src/tests/fog_eye_space_w_tests.h</a></div>
+</div>
+
+<h2 id="ConstEyeGradExp">
+    ConstEyeGradExp
+    <a href="#ConstEyeGradExp" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>The ConstEyeGradient setup with planar fog generation and the linear, exp, exp_abs, exp2 and exp2_abs fog modes. The exp and exp2 quads are not linear ramps between their edge values: the fog factor follows the exp or exp2 curve of the distance interpolated at each pixel. Where z changes sign, exp_abs and exp2 are darkest at z = 0 and symmetric about it, and exp2_abs matches exp2. z 0 to 30, linear: 141, 166, 192, 217, 243. z 0 to 30, exp and exp_abs: 108, 206, 239, 249, 253. z 0 to 30, exp2 and exp2_abs: 14, 101, 191, 238, 252. z -30 to 30, linear: 26, 77, 128, 179, 230. z -30 to 30, exp: 0, 0, 1, 227, 252. z -30 to 30, exp_abs: 252, 227, 1, 227, 252. z -30 to 30, exp2 and exp2_abs: 247, 150, 0, 150, 247.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/ConstEyeGradExp.png" alt="Test result for Fog_eye_space_W::ConstEyeGradExp" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/ConstEyeGradExp.png" alt="No alpha test result for Fog_eye_space_W::ConstEyeGradExp" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="ConstEyeGradient">
+    ConstEyeGradient
+    <a href="#ConstEyeGradient" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Fixed function fog with fog plane (0, 0, 1, 0), bias 1.5 and multiplier -1/60. Each quad&#39;s model view matrix maps its vertices to eye position (0, 0, z, 1), where z varies linearly across the width of the quad between the labeled values. The four quads in each group use planar/linear, absolute planar/linear, planar/linear_abs and absolute planar/linear_abs. The red channel is read back at 10%, 30%, 50%, 70% and 90% of the quad&#39;s width, and the eye z at those points is printed above the values. Absolute planar matches planar in every quad. The linear_abs quads take the absolute value of the interpolated distance at each pixel, so a quad whose z changes sign is darkest where z is 0 rather than at its edge. z -30 to 30, linear: 26, 77, 128, 179, 230. z -30 to 30, linear_abs: 230, 179, 128, 179, 230. z -10 to 30, linear: 102, 136, 170, 204, 238. z -10 to 30, linear_abs: 153, 136, 170, 204, 238.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/ConstEyeGradient.png" alt="Test result for Fog_eye_space_W::ConstEyeGradient" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/ConstEyeGradient.png" alt="No alpha test result for Fog_eye_space_W::ConstEyeGradient" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="ConstEyePlaneW">
+    ConstEyePlaneW
+    <a href="#ConstEyePlaneW" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Same setup as ConstEyePosAbs, except that each row also sets the fog plane to (0, 0, 1, plane_w). Rows are labeled &#34;z w plane_w&#34;. Absolute planar generation reads back the same value as planar in every row. The linear fog mode matches the distance z / w + plane_w, and linear_abs matches its absolute value |z / w + plane_w|. Reading down the rows: linear: 213, 128, 128, 43, 107, 149, 192, 64, 149, 107, 181, 107, 149, 128. linear_abs: 213, 128, 128, 213, 149, 149, 192, 192, 149, 149, 181, 149, 149, 128. The last row, eye position (0, 0, 0, 0) with plane_w 10, reads 128 in every column, matching a distance of 0.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/ConstEyePlaneW.png" alt="Test result for Fog_eye_space_W::ConstEyePlaneW" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/ConstEyePlaneW.png" alt="No alpha test result for Fog_eye_space_W::ConstEyePlaneW" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="ConstEyePos-lin">
+    ConstEyePos-lin
+    <a href="#ConstEyePos-lin" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>The model view matrix is replaced by one that maps every vertex to the constant eye position (0, 0, z, w) (all columns zero except the translation row), leaving the composite matrix and thus the screen position unchanged. The rows use (z, w) = (10, 1), (-10, 1) and (10, -1). The left quad uses planar and the right quad absolute planar fog generation, both with plane (0, 0, 1, 0) and linear fog with bias 1.5 and multiplier -1/60. Fog color is white and diffuse black. The red channel read back from the center of each quad is printed to its right. Planar and absolute planar read back the same value in every row: 170, 85 and 85.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/ConstEyePos-lin.png" alt="Test result for Fog_eye_space_W::ConstEyePos-lin" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/ConstEyePos-lin.png" alt="No alpha test result for Fog_eye_space_W::ConstEyePos-lin" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="ConstEyePosAbs">
+    ConstEyePosAbs
+    <a href="#ConstEyePosAbs" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Same eye positions and fog parameters as ConstEyePosSign-lin, plus (z, w) = (90, 1) and (-90, 1). Four columns combine planar and absolute planar fog generation with the linear and linear_abs fog modes. The red channel read back from the center of each quad is printed to its right. Absolute planar generation reads back the same value as planar in every row for both fog modes. The linear fog mode matches the signed distance z / w and the linear_abs fog mode matches its absolute value |z / w|: linear, z 10: w 1 170, w -1 85, w 1e-6 255, w -1e-6 0, w 0.5 213, w -0.5 43. z 90 w 1 255. linear, z -10: w 1 85, w -1 170, w 1e-6 0, w -1e-6 255, w 0.5 43, w -0.5 213. z -90 w 1 0. linear_abs, z 10 and z -10: w 1 170, w -1 170, w 1e-6 255, w -1e-6 255, w 0.5 213, w -0.5 213. z 90 and z -90 w 1 255.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/ConstEyePosAbs.png" alt="Test result for Fog_eye_space_W::ConstEyePosAbs" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/ConstEyePosAbs.png" alt="No alpha test result for Fog_eye_space_W::ConstEyePosAbs" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="ConstEyePosExp">
+    ConstEyePosExp
+    <a href="#ConstEyePosExp" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>The constant eye position setup of ConstEyePos-lin with planar fog generation, fog plane (0, 0, 1, 0), bias 1.5 and multiplier -1/60. The columns use the linear, linear_abs, exp, exp_abs, exp2 and exp2_abs fog modes. Reading across the columns: z 10 w 1: 170, 170, 215, 215, 118, 118. z -10 w 1: 85, 170, 0, 215, 117, 117. z 90 w 1: 255 in every column. z -90 w 1: 0, 255, 0, 255, 255, 255. z 10 w 1e-6: 255 in every column. z 10 w -1e-6 and z -10 w 1e-6: 0, 255, 0, 255, 255, 255. z 10 and z -10 with w 0 or w -0: 0, 0, 0, 255, 255, 255. z 0 w 0 and z 0 w 1: 128, 128, 0, 0, 0, 0.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/ConstEyePosExp.png" alt="Test result for Fog_eye_space_W::ConstEyePosExp" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/ConstEyePosExp.png" alt="No alpha test result for Fog_eye_space_W::ConstEyePosExp" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="ConstEyePosSign-lin">
+    ConstEyePosSign-lin
+    <a href="#ConstEyePosSign-lin" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Same setup as ConstEyePos-lin, sweeping z in {10, -10} against w in {1, -1, 1e-6, -1e-6, 0.5, -0.5}. Planar and absolute planar read back the same value in every row, matching the signed distance z / w: z 10: w 1 170, w -1 85, w 1e-6 255, w -1e-6 0, w 0.5 213, w -0.5 43. z -10: w 1 85, w -1 170, w 1e-6 0, w -1e-6 255, w 0.5 43, w -0.5 213.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/ConstEyePosSign-lin.png" alt="Test result for Fog_eye_space_W::ConstEyePosSign-lin" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/ConstEyePosSign-lin.png" alt="No alpha test result for Fog_eye_space_W::ConstEyePosSign-lin" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="FactorCurves">
+    FactorCurves
+    <a href="#FactorCurves" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Reads the 8-bit fog factor of the exp, exp2 and linear fog modes at 2048 closely spaced inputs each, to show how the hardware evaluates the exp and exp2 curves. Fixed function fog with FOG_X generation and fog params (1.5, -1/4096, 0); fog color black, diffuse white, so the red channel of a pixel is the fog factor. Each block has 8 rows of 256 cells of 2 x 4 pixels; the cell in row r and column c has fog coordinate k = 256r + c (an integer, so 1.5 - k/4096 is exact). With x = -k/4096 the reference curves are exp 255 * 2^(16x) = 255 * 2^(-k/256), exp2 255 * 2^(-32x^2) and linear 255 * (0.5 + x). Below each block the page prints the factor at k = 0, 256, ..., 1792 and the number of cells whose factor differs from the previous cell; the factor at every k can be read from the red channel of the cells. Every block decreases monotonically, one level per step: exp: 255 128 64 32 16 8 4 2; 254 steps (every level from 255 to 1 appears). It halves every 256 cells and stays within 1.5 of the reference curve. The last steps are on a coarse grid of k: 1377, 1441, 1505, 1569, 1697, and 1 from k 1889 on. exp2: 255 234 180 117 64 29 11 4; 254 steps, within 1.1 of the reference curve. The first step (to 254) is at k 33, and it reads 1 from k 1953 on. linear: 127 111 95 79 63 47 31 15; 127 steps, one every 16 or 17 cells starting at k 10, and 0 from k 2033 on. </p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/FactorCurves.png" alt="Test result for Fog_eye_space_W::FactorCurves" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/FactorCurves.png" alt="No alpha test result for Fog_eye_space_W::FactorCurves" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="FogCoordFF">
+    FogCoordFF
+    <a href="#FogCoordFF" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Fixed function fog with FOG_X generation, bias 1.5 and multiplier -1/60. Each row submits the labeled value as the fog coordinate of every vertex, with specular alpha 0. The columns use the linear, linear_abs, exp, exp_abs, exp2 and exp2_abs fog modes, and the red channel read back from the center of each quad is printed to its right. The *_abs modes match the absolute value of the fog coordinate. Reading across the columns: 10: 170, 170, 215, 215, 118, 118. -10: 85, 170, 0, 215, 117, 117. 90 and 1e7: 255 in every column. -90 and -1e7: 0, 255, 0, 255, 255, 255. 0.5: 130, 130, 22, 22, 1, 1. -0.5: 126, 130, 0, 22, 1, 1. 1.5: 134, 134, 62, 62, 3, 3. 0 and -0: 128, 128, 0, 0, 0, 0. inf, -inf and NaN: 0, 0, 0, 255, 255, 255.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/FogCoordFF.png" alt="Test result for Fog_eye_space_W::FogCoordFF" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/FogCoordFF.png" alt="No alpha test result for Fog_eye_space_W::FogCoordFF" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="MVProjective-abs_planar-exp">
+    MVProjective-abs_planar-exp
+    <a href="#MVProjective-abs_planar-exp" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Exponential absolute planar fog. The model view w column is modified so eye w = 1 + a * eye_x while eye xyz are unchanged; a = 0 is the reference. The fog distance is divided by eye w, so positive a reduces fog right of the screen center (where eye_x &gt; 0) and slightly increases it left of center; negative a does the opposite.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/MVProjective-abs_planar-exp.png" alt="Test result for Fog_eye_space_W::MVProjective-abs_planar-exp" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/MVProjective-abs_planar-exp.png" alt="No alpha test result for Fog_eye_space_W::MVProjective-abs_planar-exp" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="MVProjective-abs_planar-exp2">
+    MVProjective-abs_planar-exp2
+    <a href="#MVProjective-abs_planar-exp2" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Exponential squared absolute planar fog. The model view w column is modified so eye w = 1 + a * eye_x while eye xyz are unchanged; a = 0 is the reference. The fog distance is divided by eye w, so positive a reduces fog right of the screen center (where eye_x &gt; 0) and slightly increases it left of center; negative a does the opposite.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/MVProjective-abs_planar-exp2.png" alt="Test result for Fog_eye_space_W::MVProjective-abs_planar-exp2" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/MVProjective-abs_planar-exp2.png" alt="No alpha test result for Fog_eye_space_W::MVProjective-abs_planar-exp2" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="MVProjective-abs_planar-lin">
+    MVProjective-abs_planar-lin
+    <a href="#MVProjective-abs_planar-lin" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Linear absolute planar fog. The model view w column is modified so eye w = 1 + a * eye_x while eye xyz are unchanged; a = 0 is the reference. The fog distance is divided by eye w, so positive a reduces fog right of the screen center (where eye_x &gt; 0) and slightly increases it left of center; negative a does the opposite.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/MVProjective-abs_planar-lin.png" alt="Test result for Fog_eye_space_W::MVProjective-abs_planar-lin" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/MVProjective-abs_planar-lin.png" alt="No alpha test result for Fog_eye_space_W::MVProjective-abs_planar-lin" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="MVProjective-planar-exp">
+    MVProjective-planar-exp
+    <a href="#MVProjective-planar-exp" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Exponential planar fog. The model view w column is modified so eye w = 1 + a * eye_x while eye xyz are unchanged; a = 0 is the reference. The fog distance is divided by eye w, so positive a reduces fog right of the screen center (where eye_x &gt; 0) and slightly increases it left of center; negative a does the opposite.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/MVProjective-planar-exp.png" alt="Test result for Fog_eye_space_W::MVProjective-planar-exp" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/MVProjective-planar-exp.png" alt="No alpha test result for Fog_eye_space_W::MVProjective-planar-exp" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="MVProjective-planar-exp2">
+    MVProjective-planar-exp2
+    <a href="#MVProjective-planar-exp2" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Exponential squared planar fog. The model view w column is modified so eye w = 1 + a * eye_x while eye xyz are unchanged; a = 0 is the reference. The fog distance is divided by eye w, so positive a reduces fog right of the screen center (where eye_x &gt; 0) and slightly increases it left of center; negative a does the opposite.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/MVProjective-planar-exp2.png" alt="Test result for Fog_eye_space_W::MVProjective-planar-exp2" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/MVProjective-planar-exp2.png" alt="No alpha test result for Fog_eye_space_W::MVProjective-planar-exp2" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="MVProjective-planar-lin">
+    MVProjective-planar-lin
+    <a href="#MVProjective-planar-lin" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Linear planar fog. The model view w column is modified so eye w = 1 + a * eye_x while eye xyz are unchanged; a = 0 is the reference. The fog distance is divided by eye w, so positive a reduces fog right of the screen center (where eye_x &gt; 0) and slightly increases it left of center; negative a does the opposite.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/MVProjective-planar-lin.png" alt="Test result for Fog_eye_space_W::MVProjective-planar-lin" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/MVProjective-planar-lin.png" alt="No alpha test result for Fog_eye_space_W::MVProjective-planar-lin" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="MVProjective-radial-exp">
+    MVProjective-radial-exp
+    <a href="#MVProjective-radial-exp" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Exponential radial fog. The model view w column is modified so eye w = 1 + a * eye_x while eye xyz are unchanged; a = 0 is the reference. The fog distance is divided by eye w, so positive a reduces fog right of the screen center (where eye_x &gt; 0) and slightly increases it left of center; negative a does the opposite.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/MVProjective-radial-exp.png" alt="Test result for Fog_eye_space_W::MVProjective-radial-exp" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/MVProjective-radial-exp.png" alt="No alpha test result for Fog_eye_space_W::MVProjective-radial-exp" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="MVProjective-radial-exp2">
+    MVProjective-radial-exp2
+    <a href="#MVProjective-radial-exp2" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Exponential squared radial fog. The model view w column is modified so eye w = 1 + a * eye_x while eye xyz are unchanged; a = 0 is the reference. The fog distance is divided by eye w, so positive a reduces fog right of the screen center (where eye_x &gt; 0) and slightly increases it left of center; negative a does the opposite.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/MVProjective-radial-exp2.png" alt="Test result for Fog_eye_space_W::MVProjective-radial-exp2" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/MVProjective-radial-exp2.png" alt="No alpha test result for Fog_eye_space_W::MVProjective-radial-exp2" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="MVProjective-radial-lin">
+    MVProjective-radial-lin
+    <a href="#MVProjective-radial-lin" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Linear radial fog. The model view w column is modified so eye w = 1 + a * eye_x while eye xyz are unchanged; a = 0 is the reference. The fog distance is divided by eye w, so positive a reduces fog right of the screen center (where eye_x &gt; 0) and slightly increases it left of center; negative a does the opposite.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/MVProjective-radial-lin.png" alt="Test result for Fog_eye_space_W::MVProjective-radial-lin" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/MVProjective-radial-lin.png" alt="No alpha test result for Fog_eye_space_W::MVProjective-radial-lin" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="MVScale-abs_planar-exp">
+    MVScale-abs_planar-exp
+    <a href="#MVScale-abs_planar-exp" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Exponential absolute planar fog. The model view matrix is scaled by k (eye w = k) for each strip; k = 1 is the reference. All strips are identical to the reference.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/MVScale-abs_planar-exp.png" alt="Test result for Fog_eye_space_W::MVScale-abs_planar-exp" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/MVScale-abs_planar-exp.png" alt="No alpha test result for Fog_eye_space_W::MVScale-abs_planar-exp" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="MVScale-abs_planar-exp2">
+    MVScale-abs_planar-exp2
+    <a href="#MVScale-abs_planar-exp2" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Exponential squared absolute planar fog. The model view matrix is scaled by k (eye w = k) for each strip; k = 1 is the reference. All strips are identical to the reference.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/MVScale-abs_planar-exp2.png" alt="Test result for Fog_eye_space_W::MVScale-abs_planar-exp2" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/MVScale-abs_planar-exp2.png" alt="No alpha test result for Fog_eye_space_W::MVScale-abs_planar-exp2" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="MVScale-abs_planar-lin">
+    MVScale-abs_planar-lin
+    <a href="#MVScale-abs_planar-lin" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Linear absolute planar fog. The model view matrix is scaled by k (eye w = k) for each strip; k = 1 is the reference. All strips are identical to the reference.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/MVScale-abs_planar-lin.png" alt="Test result for Fog_eye_space_W::MVScale-abs_planar-lin" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/MVScale-abs_planar-lin.png" alt="No alpha test result for Fog_eye_space_W::MVScale-abs_planar-lin" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="MVScale-planar-exp">
+    MVScale-planar-exp
+    <a href="#MVScale-planar-exp" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Exponential planar fog. The model view matrix is scaled by k (eye w = k) for each strip; k = 1 is the reference. All strips are identical to the reference.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/MVScale-planar-exp.png" alt="Test result for Fog_eye_space_W::MVScale-planar-exp" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/MVScale-planar-exp.png" alt="No alpha test result for Fog_eye_space_W::MVScale-planar-exp" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="MVScale-planar-exp2">
+    MVScale-planar-exp2
+    <a href="#MVScale-planar-exp2" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Exponential squared planar fog. The model view matrix is scaled by k (eye w = k) for each strip; k = 1 is the reference. All strips are identical to the reference.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/MVScale-planar-exp2.png" alt="Test result for Fog_eye_space_W::MVScale-planar-exp2" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/MVScale-planar-exp2.png" alt="No alpha test result for Fog_eye_space_W::MVScale-planar-exp2" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="MVScale-planar-lin">
+    MVScale-planar-lin
+    <a href="#MVScale-planar-lin" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Linear planar fog. The model view matrix is scaled by k (eye w = k) for each strip; k = 1 is the reference. All strips are identical to the reference.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/MVScale-planar-lin.png" alt="Test result for Fog_eye_space_W::MVScale-planar-lin" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/MVScale-planar-lin.png" alt="No alpha test result for Fog_eye_space_W::MVScale-planar-lin" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="MVScale-radial-exp">
+    MVScale-radial-exp
+    <a href="#MVScale-radial-exp" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Exponential radial fog. The model view matrix is scaled by k (eye w = k) for each strip; k = 1 is the reference. All strips are identical to the reference.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/MVScale-radial-exp.png" alt="Test result for Fog_eye_space_W::MVScale-radial-exp" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/MVScale-radial-exp.png" alt="No alpha test result for Fog_eye_space_W::MVScale-radial-exp" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="MVScale-radial-exp2">
+    MVScale-radial-exp2
+    <a href="#MVScale-radial-exp2" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Exponential squared radial fog. The model view matrix is scaled by k (eye w = k) for each strip; k = 1 is the reference. All strips are identical to the reference.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/MVScale-radial-exp2.png" alt="Test result for Fog_eye_space_W::MVScale-radial-exp2" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/MVScale-radial-exp2.png" alt="No alpha test result for Fog_eye_space_W::MVScale-radial-exp2" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="MVScale-radial-lin">
+    MVScale-radial-lin
+    <a href="#MVScale-radial-lin" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Linear radial fog. The model view matrix is scaled by k (eye w = k) for each strip; k = 1 is the reference. All strips are identical to the reference.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/MVScale-radial-lin.png" alt="Test result for Fog_eye_space_W::MVScale-radial-lin" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/MVScale-radial-lin.png" alt="No alpha test result for Fog_eye_space_W::MVScale-radial-lin" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="MVZeroW-abs_planar-exp">
+    MVZeroW-abs_planar-exp
+    <a href="#MVZeroW-abs_planar-exp" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Exponential absolute planar fog. The model view w column is replaced with (0, 0, 0, w) so eye xyz are unchanged and eye w is 1 (reference), +0, -0, 1e-6, or -1e-6. The final strip zeroes the entire matrix so eye position is (0, 0, 0, 0). The w 1e-6 strip is entirely fogged. The w 0, w -0, w -1e-6, and w 0 xyz 0 strips are entirely unfogged (w 0 behaves like a large negative distance). Despite the absolute value gen mode, the sign of the distance is not discarded.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/MVZeroW-abs_planar-exp.png" alt="Test result for Fog_eye_space_W::MVZeroW-abs_planar-exp" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/MVZeroW-abs_planar-exp.png" alt="No alpha test result for Fog_eye_space_W::MVZeroW-abs_planar-exp" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="MVZeroW-abs_planar-exp2">
+    MVZeroW-abs_planar-exp2
+    <a href="#MVZeroW-abs_planar-exp2" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Exponential squared absolute planar fog. The model view w column is replaced with (0, 0, 0, w) so eye xyz are unchanged and eye w is 1 (reference), +0, -0, 1e-6, or -1e-6. The final strip zeroes the entire matrix so eye position is (0, 0, 0, 0). The w 0, w -0, w 1e-6, and w -1e-6 strips are entirely fogged. The w 0 xyz 0 strip is entirely unfogged.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/MVZeroW-abs_planar-exp2.png" alt="Test result for Fog_eye_space_W::MVZeroW-abs_planar-exp2" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/MVZeroW-abs_planar-exp2.png" alt="No alpha test result for Fog_eye_space_W::MVZeroW-abs_planar-exp2" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="MVZeroW-abs_planar-lin">
+    MVZeroW-abs_planar-lin
+    <a href="#MVZeroW-abs_planar-lin" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Linear absolute planar fog. The model view w column is replaced with (0, 0, 0, w) so eye xyz are unchanged and eye w is 1 (reference), +0, -0, 1e-6, or -1e-6. The final strip zeroes the entire matrix so eye position is (0, 0, 0, 0). The w 1e-6 strip is entirely fogged. The w 0, w -0, w -1e-6, and w 0 xyz 0 strips are entirely unfogged (w 0 behaves like a large negative distance). Despite the absolute value gen mode, the sign of the distance is not discarded.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/MVZeroW-abs_planar-lin.png" alt="Test result for Fog_eye_space_W::MVZeroW-abs_planar-lin" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/MVZeroW-abs_planar-lin.png" alt="No alpha test result for Fog_eye_space_W::MVZeroW-abs_planar-lin" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="MVZeroW-planar-exp">
+    MVZeroW-planar-exp
+    <a href="#MVZeroW-planar-exp" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Exponential planar fog. The model view w column is replaced with (0, 0, 0, w) so eye xyz are unchanged and eye w is 1 (reference), +0, -0, 1e-6, or -1e-6. The final strip zeroes the entire matrix so eye position is (0, 0, 0, 0). The w 1e-6 strip is entirely fogged. The w 0, w -0, w -1e-6, and w 0 xyz 0 strips are entirely unfogged (w 0 behaves like a large negative distance).</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/MVZeroW-planar-exp.png" alt="Test result for Fog_eye_space_W::MVZeroW-planar-exp" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/MVZeroW-planar-exp.png" alt="No alpha test result for Fog_eye_space_W::MVZeroW-planar-exp" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="MVZeroW-planar-exp2">
+    MVZeroW-planar-exp2
+    <a href="#MVZeroW-planar-exp2" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Exponential squared planar fog. The model view w column is replaced with (0, 0, 0, w) so eye xyz are unchanged and eye w is 1 (reference), +0, -0, 1e-6, or -1e-6. The final strip zeroes the entire matrix so eye position is (0, 0, 0, 0). The w 0, w -0, w 1e-6, and w -1e-6 strips are entirely fogged. The w 0 xyz 0 strip is entirely unfogged.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/MVZeroW-planar-exp2.png" alt="Test result for Fog_eye_space_W::MVZeroW-planar-exp2" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/MVZeroW-planar-exp2.png" alt="No alpha test result for Fog_eye_space_W::MVZeroW-planar-exp2" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="MVZeroW-planar-lin">
+    MVZeroW-planar-lin
+    <a href="#MVZeroW-planar-lin" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Linear planar fog. The model view w column is replaced with (0, 0, 0, w) so eye xyz are unchanged and eye w is 1 (reference), +0, -0, 1e-6, or -1e-6. The final strip zeroes the entire matrix so eye position is (0, 0, 0, 0). The w 1e-6 strip is entirely fogged. The w 0, w -0, w -1e-6, and w 0 xyz 0 strips are entirely unfogged (w 0 behaves like a large negative distance).</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/MVZeroW-planar-lin.png" alt="Test result for Fog_eye_space_W::MVZeroW-planar-lin" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/MVZeroW-planar-lin.png" alt="No alpha test result for Fog_eye_space_W::MVZeroW-planar-lin" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="MVZeroW-radial-exp">
+    MVZeroW-radial-exp
+    <a href="#MVZeroW-radial-exp" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Exponential radial fog. The model view w column is replaced with (0, 0, 0, w) so eye xyz are unchanged and eye w is 1 (reference), +0, -0, 1e-6, or -1e-6. The final strip zeroes the entire matrix so eye position is (0, 0, 0, 0). The w 0, w -0, and w 0 xyz 0 strips are entirely unfogged. The w 1e-6 and w -1e-6 strips are entirely fogged (the radial distance is positive regardless of the sign of w).</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/MVZeroW-radial-exp.png" alt="Test result for Fog_eye_space_W::MVZeroW-radial-exp" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/MVZeroW-radial-exp.png" alt="No alpha test result for Fog_eye_space_W::MVZeroW-radial-exp" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="MVZeroW-radial-exp2">
+    MVZeroW-radial-exp2
+    <a href="#MVZeroW-radial-exp2" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Exponential squared radial fog. The model view w column is replaced with (0, 0, 0, w) so eye xyz are unchanged and eye w is 1 (reference), +0, -0, 1e-6, or -1e-6. The final strip zeroes the entire matrix so eye position is (0, 0, 0, 0). The w 0, w -0, and w 0 xyz 0 strips are entirely unfogged. The w 1e-6 and w -1e-6 strips are entirely fogged (the radial distance is positive regardless of the sign of w).</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/MVZeroW-radial-exp2.png" alt="Test result for Fog_eye_space_W::MVZeroW-radial-exp2" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/MVZeroW-radial-exp2.png" alt="No alpha test result for Fog_eye_space_W::MVZeroW-radial-exp2" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="MVZeroW-radial-lin">
+    MVZeroW-radial-lin
+    <a href="#MVZeroW-radial-lin" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Linear radial fog. The model view w column is replaced with (0, 0, 0, w) so eye xyz are unchanged and eye w is 1 (reference), +0, -0, 1e-6, or -1e-6. The final strip zeroes the entire matrix so eye position is (0, 0, 0, 0). The w 0, w -0, and w 0 xyz 0 strips are entirely unfogged. The w 1e-6 and w -1e-6 strips are entirely fogged (the radial distance is positive regardless of the sign of w).</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/MVZeroW-radial-lin.png" alt="Test result for Fog_eye_space_W::MVZeroW-radial-lin" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/MVZeroW-radial-lin.png" alt="No alpha test result for Fog_eye_space_W::MVZeroW-radial-lin" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="SpecAlphaFF">
+    SpecAlphaFF
+    <a href="#SpecAlphaFF" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Same as FogCoordFF with SPEC_ALPHA generation: each row submits the labeled value as the specular alpha of every vertex, with fog coordinate 0. Specular alpha is not clamped to [0, 1]; every value reads back the same as FogCoordFF.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/SpecAlphaFF.png" alt="Test result for Fog_eye_space_W::SpecAlphaFF" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/SpecAlphaFF.png" alt="No alpha test result for Fog_eye_space_W::SpecAlphaFF" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="VertexW-abs_planar-exp">
+    VertexW-abs_planar-exp
+    <a href="#VertexW-abs_planar-exp" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Exponential absolute planar fog. Vertices are submitted as w * (x, y, z, 1) with default matrices; w = 1 is the reference. All strips are identical to the reference.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/VertexW-abs_planar-exp.png" alt="Test result for Fog_eye_space_W::VertexW-abs_planar-exp" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/VertexW-abs_planar-exp.png" alt="No alpha test result for Fog_eye_space_W::VertexW-abs_planar-exp" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="VertexW-abs_planar-exp2">
+    VertexW-abs_planar-exp2
+    <a href="#VertexW-abs_planar-exp2" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Exponential squared absolute planar fog. Vertices are submitted as w * (x, y, z, 1) with default matrices; w = 1 is the reference. All strips are identical to the reference.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/VertexW-abs_planar-exp2.png" alt="Test result for Fog_eye_space_W::VertexW-abs_planar-exp2" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/VertexW-abs_planar-exp2.png" alt="No alpha test result for Fog_eye_space_W::VertexW-abs_planar-exp2" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="VertexW-abs_planar-lin">
+    VertexW-abs_planar-lin
+    <a href="#VertexW-abs_planar-lin" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Linear absolute planar fog. Vertices are submitted as w * (x, y, z, 1) with default matrices; w = 1 is the reference. All strips are identical to the reference.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/VertexW-abs_planar-lin.png" alt="Test result for Fog_eye_space_W::VertexW-abs_planar-lin" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/VertexW-abs_planar-lin.png" alt="No alpha test result for Fog_eye_space_W::VertexW-abs_planar-lin" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="VertexW-planar-exp">
+    VertexW-planar-exp
+    <a href="#VertexW-planar-exp" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Exponential planar fog. Vertices are submitted as w * (x, y, z, 1) with default matrices; w = 1 is the reference. All strips are identical to the reference.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/VertexW-planar-exp.png" alt="Test result for Fog_eye_space_W::VertexW-planar-exp" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/VertexW-planar-exp.png" alt="No alpha test result for Fog_eye_space_W::VertexW-planar-exp" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="VertexW-planar-exp2">
+    VertexW-planar-exp2
+    <a href="#VertexW-planar-exp2" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Exponential squared planar fog. Vertices are submitted as w * (x, y, z, 1) with default matrices; w = 1 is the reference. All strips are identical to the reference.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/VertexW-planar-exp2.png" alt="Test result for Fog_eye_space_W::VertexW-planar-exp2" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/VertexW-planar-exp2.png" alt="No alpha test result for Fog_eye_space_W::VertexW-planar-exp2" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="VertexW-planar-lin">
+    VertexW-planar-lin
+    <a href="#VertexW-planar-lin" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Linear planar fog. Vertices are submitted as w * (x, y, z, 1) with default matrices; w = 1 is the reference. All strips are identical to the reference.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/VertexW-planar-lin.png" alt="Test result for Fog_eye_space_W::VertexW-planar-lin" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/VertexW-planar-lin.png" alt="No alpha test result for Fog_eye_space_W::VertexW-planar-lin" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="VertexW-radial-exp">
+    VertexW-radial-exp
+    <a href="#VertexW-radial-exp" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Exponential radial fog. Vertices are submitted as w * (x, y, z, 1) with default matrices; w = 1 is the reference. All strips are identical to the reference.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/VertexW-radial-exp.png" alt="Test result for Fog_eye_space_W::VertexW-radial-exp" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/VertexW-radial-exp.png" alt="No alpha test result for Fog_eye_space_W::VertexW-radial-exp" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="VertexW-radial-exp2">
+    VertexW-radial-exp2
+    <a href="#VertexW-radial-exp2" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Exponential squared radial fog. Vertices are submitted as w * (x, y, z, 1) with default matrices; w = 1 is the reference. All strips are identical to the reference.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/VertexW-radial-exp2.png" alt="Test result for Fog_eye_space_W::VertexW-radial-exp2" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/VertexW-radial-exp2.png" alt="No alpha test result for Fog_eye_space_W::VertexW-radial-exp2" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="VertexW-radial-lin">
+    VertexW-radial-lin
+    <a href="#VertexW-radial-lin" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Linear radial fog. Vertices are submitted as w * (x, y, z, 1) with default matrices; w = 1 is the reference. All strips are identical to the reference.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Fog_eye_space_W/VertexW-radial-lin.png" alt="Test result for Fog_eye_space_W::VertexW-radial-lin" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Fog_eye_space_W/VertexW-radial-lin.png" alt="No alpha test result for Fog_eye_space_W::VertexW-radial-lin" class="inline-image">
+        </div>
+    </div>
+    </div>
+</div>
+
+    <script src="../../script.js"></script>
+</body>
+</html>

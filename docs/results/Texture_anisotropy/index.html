@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <title>Texture_anisotropy</title>
+    <link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+
+    <div class="sidenav">
+    <a href="../../index.html"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f7/Home_%2885249%29_-_The_Noun_Project.svg" width="32" alt="Navigate to the top level" /></a>
+    </div>
+
+    <div class="page-content"><h1>Texture_anisotropy</h1>
+<div class="label-value-grid">
+    <div class="label">Description</div>
+    <div class="value">
+        <div class="test-description-line">Tests behavior of the anisotropic filtering components of NV097_SET_TEXTURE_CONTROL0.</div>
+    </div>
+    
+    <div class="label">Suite class def</div>
+    <div class="value"><a href="https://github.com/abaire/nxdk_pgraph_tests/blob/pages_doxygen/src/tests/texture_anisotropy_tests.h#L10">src/tests/texture_anisotropy_tests.h</a></div>
+</div>
+
+<h2 id="AnisoTaps-1">
+    AnisoTaps-1
+    <a href="#AnisoTaps-1" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Asks which texels anisotropic filtering reads, and with which weights, when the footprint&#39;s major axis is between 1 and 8 texels. In Anisotropy-4 and Anisotropy-8 the rows where the major axis spans 2 .. 2^N texels are identical and have continuous weights, but the floor plane mixes the major axis length, its direction and the texel phase in every pixel, so the tap positions and weights can&#39;t be read from them. A passthrough vertex program draws 13 screen aligned 256 x 24 pixel bands (x = 192 to 448, w = 1). Every band is textured with a 64 x 64 swizzled A8R8G8B8 texture (point sampled: MIN_BOX_LOD0, MAG_BOX_LOD0, one mipmap level, wrap) that is black (0xFF000000) except for one white (0xFFFFFFFF) texel column out of every 16 (u = 0, 16, 32, 48). Every row of a band is its own one pixel high quad; within a row u advances by the label&#39;s number of texels per pixel to the right and v by 1 texel per row down, so the footprint&#39;s major axis lies along u with the label&#39;s length and its minor axis is 1 texel. Row k starts at u = 17 k / 24 texels, so the 24 rows of a band sample the white column at 24 different sub-texel phases and at every whole texel offset. With point sampling every pixel&#39;s red value is 255 times the sum of the weights of the taps that land on the white column, so along a row the pattern around each white column is the tap layout, and its grey levels are the weights. This page has anisotropy off: every band is a single point sample per pixel, so every pixel is 0 or 255 and each white column shows up as one white pixel per row.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_anisotropy/AnisoTaps-1.png" alt="Test result for Texture_anisotropy::AnisoTaps-1" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_anisotropy/AnisoTaps-1.png" alt="No alpha test result for Texture_anisotropy::AnisoTaps-1" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="AnisoTaps-2">
+    AnisoTaps-2
+    <a href="#AnisoTaps-2" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>As AnisoTaps-1 with anisotropic filtering set to 2x. The 1.00 band is identical to AnisoTaps-1 (single 255 taps). Bands 1.25 to 1.75 are a mix of 128 and 255 pixels: 2 taps of weight 1/2 that are less than a texel apart, so both often land on the same white texel (255); the share of 255 pixels drops as the major axis grows. From 2.00 up every lit pixel is 128: 2 taps of 1/2, never on the same texel.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_anisotropy/AnisoTaps-2.png" alt="Test result for Texture_anisotropy::AnisoTaps-2" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_anisotropy/AnisoTaps-2.png" alt="No alpha test result for Texture_anisotropy::AnisoTaps-2" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="AnisoTaps-4">
+    AnisoTaps-4
+    <a href="#AnisoTaps-4" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>As AnisoTaps-1 with anisotropic filtering set to 4x. Bands 1.00 to 2.00 are identical to AnisoTaps-2. Between 2 and 4 texels per pixel the taps are not equally weighted: the 2.50 band has lit pixels of 26 and 102 (1/10 and 4/10, with a few 128), the 3.00 band 43 and 85 (1/6 and 1/3, with a few 169), and the 3.50 band 55 and 73 (3/14 and 2/7, with a few 145). The light end taps show up as pairs of adjacent pixels. From 4.00 up every lit pixel is 64: 4 equal taps of 1/4.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_anisotropy/AnisoTaps-4.png" alt="Test result for Texture_anisotropy::AnisoTaps-4" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_anisotropy/AnisoTaps-4.png" alt="No alpha test result for Texture_anisotropy::AnisoTaps-4" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="AnisoTaps-8">
+    AnisoTaps-8
+    <a href="#AnisoTaps-8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>As AnisoTaps-1 with anisotropic filtering set to 8x. Bands 1.00 to 4.00 are identical to AnisoTaps-4. Between 4 and 8 texels per pixel the taps are again unequally weighted: the 5.00 band has lit pixels of 26, 51, 77 and 102 (1/10 to 4/10), the 6.00 band 42 and 43 (1/6), and the 7.00 band mostly 17 and 37 with a few 54 and 74. The 8.00 band is all 0 or 32: 8 equal taps of 1/8. </p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_anisotropy/AnisoTaps-8.png" alt="Test result for Texture_anisotropy::AnisoTaps-8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_anisotropy/AnisoTaps-8.png" alt="No alpha test result for Texture_anisotropy::AnisoTaps-8" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Anisotropy-1">
+    Anisotropy-1
+    <a href="#Anisotropy-1" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders a flat, checkerboard-textured quad with perspective and anisotropic filtering set to off.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_anisotropy/Anisotropy-1.png" alt="Test result for Texture_anisotropy::Anisotropy-1" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_anisotropy/Anisotropy-1.png" alt="No alpha test result for Texture_anisotropy::Anisotropy-1" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Anisotropy-2">
+    Anisotropy-2
+    <a href="#Anisotropy-2" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders a flat, checkerboard-textured quad with perspective and anisotropic filtering set to 2x.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_anisotropy/Anisotropy-2.png" alt="Test result for Texture_anisotropy::Anisotropy-2" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_anisotropy/Anisotropy-2.png" alt="No alpha test result for Texture_anisotropy::Anisotropy-2" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Anisotropy-4">
+    Anisotropy-4
+    <a href="#Anisotropy-4" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders a flat, checkerboard-textured quad with perspective and anisotropic filtering set to 4x.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_anisotropy/Anisotropy-4.png" alt="Test result for Texture_anisotropy::Anisotropy-4" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_anisotropy/Anisotropy-4.png" alt="No alpha test result for Texture_anisotropy::Anisotropy-4" class="inline-image">
+        </div>
+    </div>
+    </div>
+<h2 id="Anisotropy-8">
+    Anisotropy-8
+    <a href="#Anisotropy-8" class="test-link" title="Copy link to test">
+        <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="octicon octicon-link">
+            <path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path>
+        </svg>
+    </a>
+</h2>
+        <div class="test-case-description">
+            <p>Renders a flat, checkerboard-textured quad with perspective and anisotropic filtering set to 8x.</p>
+        </div>
+    
+<div class="comparison-image-set">
+    <div class="titled-image-container">
+        <div class="image-title">Image with alpha</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/main/results/Texture_anisotropy/Anisotropy-8.png" alt="Test result for Texture_anisotropy::Anisotropy-8" class="inline-image">
+        </div>
+    </div>
+    
+    <div class="titled-image-container">
+        <div class="image-title">Image as seen on display</div>
+        <div class="image-container">
+                <img src="https://raw.githubusercontent.com/abaire/nxdk_pgraph_tests_golden_results/pages_deploy/results-noalpha/Texture_anisotropy/Anisotropy-8.png" alt="No alpha test result for Texture_anisotropy::Anisotropy-8" class="inline-image">
+        </div>
+    </div>
+    </div>
+</div>
+
+    <script src="../../script.js"></script>
+</body>
+</html>
